@@ -4,8 +4,6 @@ import { useRef, useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { findSource } from './actions.js'
 
-// The address, and under it what answers there. It is asked when an address is pasted or the field is left, not while
-// it is typed: the token goes with the question.
 export default function SourceFields() {
 	const [address, setAddress] = useState('')
 	const [found, setFound] = useState(null)

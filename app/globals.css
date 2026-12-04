@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* the tokens of shadcn/ui (new-york, zinc), the same as on the settings page */
 :root {
 	color-scheme: light dark;
 	--radius: .5rem;

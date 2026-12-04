@@ -2,7 +2,6 @@ import { requireAdmin } from '@/lib/auth.js'
 import Entries, { chosen } from '../entries.jsx'
 import Shell from '../shell.jsx'
 
-// the log of tuneboard itself: sign-ins, users, sources
 export default async function Log({ searchParams }) {
 	const user = await requireAdmin()
 	const query = await searchParams

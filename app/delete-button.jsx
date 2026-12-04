@@ -3,7 +3,6 @@
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 
-// Delete, asked once more. field: what the action is told about the one to delete.
 export default function DeleteButton({ what, action, field, value }) {
 	return (
 		<AlertDialog>

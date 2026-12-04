@@ -15,7 +15,6 @@ const PASSWORD_MIN = 3
 const field = (form, name) => String(form.get(name) || '').trim()
 const fromFile = 'The sources are given by the file of TUNEBOARD_SOURCES'
 
-// what answers at the addresses, shown in the dialog before the source is added
 export async function findSource(typed) {
 	await requireAdmin()
 	try {
@@ -27,7 +26,6 @@ export async function findSource(typed) {
 	}
 }
 
-// the forms of the dialogs: {error} when refused
 export async function addSource(form) {
 	const user = await requireAdmin()
 	if (sourcesFromFile()) return { error: fromFile }
@@ -42,7 +40,6 @@ export async function addSource(form) {
 	const list = db.sources()
 	const same = list.find(s => s.address === address)
 	if (same) return { error: `This is the source ${same.name}` }
-	// two apps that call themselves the same: the later one gets a number
 	let name = found.name
 	for (let n = 2; list.some(s => s.name === name); n++) name = `${found.name.slice(0, 60)}-${n}`
 	if (!db.addSource({ name, kind, address, by: user.name })) return { error: 'A source with this name is there already' }
@@ -77,7 +74,6 @@ export async function addUser(form) {
 	return {}
 }
 
-// an empty password stays as it is
 export async function editUser(form) {
 	const user = await requireAdmin()
 	const id = Number(field(form, 'id'))

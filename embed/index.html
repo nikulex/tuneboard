@@ -5,17 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>tunables</title>
 <style>
-/* shadcn/ui (new-york, zinc) in plain CSS: the tokens and the component classes are the ones of the
-   Tailwind build, written out. No build step. */
 :root{color-scheme:light dark;--background:0 0% 100%;--foreground:240 10% 3.9%;--popover:0 0% 100%;--popover-foreground:240 10% 3.9%;--primary:240 5.9% 10%;--primary-foreground:0 0% 98%;--secondary:240 4.8% 95.9%;--secondary-foreground:240 5.9% 10%;--muted:240 4.8% 95.9%;--muted-foreground:240 3.8% 46.1%;--accent:240 4.8% 95.9%;--accent-foreground:240 5.9% 10%;--destructive:0 84.2% 60.2%;--border:240 5.9% 90%;--input:240 5.9% 90%;--ring:240 10% 3.9%;--orange:8 100% 57%;--radius:.5rem;--grey:240 5.9% 90%/.7;--grey-hover:240 4.9% 83.9%/.7;--shadow:0 1px 3px 0 rgb(0 0 0/.1),0 1px 2px -1px rgb(0 0 0/.1);--shadow-sm:0 1px 2px 0 rgb(0 0 0/.05);--shadow-md:0 4px 6px -1px rgb(0 0 0/.1),0 2px 4px -2px rgb(0 0 0/.1);--shadow-lg:0 10px 15px -3px rgb(0 0 0/.1),0 4px 6px -4px rgb(0 0 0/.1)}
 @media (prefers-color-scheme:dark){:root{--background:240 10% 3.9%;--foreground:0 0% 98%;--popover:240 10% 3.9%;--popover-foreground:0 0% 98%;--primary:0 0% 98%;--primary-foreground:240 5.9% 10%;--secondary:240 3.7% 15.9%;--secondary-foreground:0 0% 98%;--muted:240 3.7% 15.9%;--muted-foreground:240 5% 64.9%;--accent:240 3.7% 15.9%;--accent-foreground:0 0% 98%;--destructive:0 62.8% 50.6%;--border:240 3.7% 15.9%;--input:240 3.7% 15.9%;--ring:240 4.9% 83.9%;--grey:240 3.7% 15.9%/.7;--grey-hover:240 5.2% 33.9%/.7}}
-html{scrollbar-gutter:stable} /* room for the scrollbar is always kept: the page does not shift when it appears */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* iOS enlarges the text of a block that it finds wide */
+html{scrollbar-gutter:stable}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;border-color:hsl(var(--border))}
 body{position:relative;margin:0;background:hsl(var(--background));color:hsl(var(--foreground));font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 button,input,textarea{font-family:inherit}
 
-/* ---- Button: variants default | outline | secondary, sizes default | icon ---- */
 .btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border:0;border-radius:calc(var(--radius) - 2px);font-size:14px;line-height:20px;font-weight:500;transition:all .3s;user-select:none;cursor:pointer}
 .btn:focus-visible{outline:none;box-shadow:0 0 0 1px hsl(var(--ring))}
 .btn:disabled{pointer-events:none;opacity:.5}
@@ -31,14 +28,12 @@ button,input,textarea{font-family:inherit}
 .size-sm{height:32px;padding:0 12px;font-size:12px}
 .size-icon{height:36px;width:36px}
 
-/* ---- Input, Textarea ---- */
 .input,.textarea{display:flex;width:100%;min-width:0;border:1px solid hsl(var(--input));border-radius:calc(var(--radius) - 2px);background:hsl(var(--input)/.3);padding:4px 12px;font-size:14px;line-height:20px;color:inherit;box-shadow:var(--shadow-sm);transition:color .15s,box-shadow .15s}
 .input{height:36px}
 .textarea{min-height:60px;padding:8px 12px;resize:vertical}
 .input::placeholder,.textarea::placeholder{color:hsl(var(--muted-foreground))}
 .input:focus-visible,.textarea:focus-visible{outline:none;box-shadow:0 0 0 1px hsl(var(--ring))}
 
-/* ---- Select: trigger, content, item ---- */
 .select-trigger{display:flex;height:36px;width:100%;min-width:0;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap;border:1px solid hsl(var(--input));border-radius:calc(var(--radius) - 2px);background:hsl(var(--input)/.3);padding:8px 12px;font-size:14px;line-height:20px;color:inherit;text-align:left;box-shadow:var(--shadow-sm);cursor:pointer}
 .select-trigger:focus{outline:none;box-shadow:0 0 0 1px hsl(var(--ring))}
 .select-trigger>span{overflow:hidden;text-overflow:ellipsis}
@@ -55,12 +50,10 @@ button,input,textarea{font-family:inherit}
 .select-indicator{position:absolute;right:8px;display:flex;width:14px;height:14px;align-items:center;justify-content:center}
 .select-indicator svg{width:16px;height:16px}
 
-/* ---- a feature: its rules are added from a list; while it is off they are folded away ---- */
 .feature-add{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .feature-add-button svg{width:16px;height:16px;margin-right:6px}
 .group.feature.off>.group,.group.feature.off>.feature-add,.page.feature.off>.group:not(:first-child),.page.feature.off>.feature-add{display:none}
 
-/* ---- Dialog: a list to pick from over the page ---- */
 .dialog-overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:10vh 16px 16px;background:rgb(0 0 0/.5);animation:select-in .15s ease-out}
 .dialog{position:relative;display:flex;flex-direction:column;gap:16px;width:100%;max-width:32rem;max-height:80vh;border:1px solid hsl(var(--border));border-radius:var(--radius);background:hsl(var(--background));color:hsl(var(--foreground));padding:24px;box-shadow:var(--shadow-md)}
 .dialog-head h2{margin:0;padding-right:32px;font-size:18px;line-height:28px;font-weight:600;letter-spacing:-.025em}
@@ -87,7 +80,7 @@ button,input,textarea{font-family:inherit}
 .group.target-group{margin:0 0 12px;padding:14px 20px 16px;border:1px solid hsl(var(--border));border-radius:var(--radius)}
 .group.target-group>.group-head{margin-bottom:4px}
 .group.target-group .field,.group.target-group .rows>.field{padding-left:0;padding-right:0}
-.group.target-group .card{border:0;border-radius:0;background:transparent;box-shadow:none} /* a rule in a group is not a card in a card */
+.group.target-group .card{border:0;border-radius:0;background:transparent;box-shadow:none}
 .group.target-group.collapsed{padding-bottom:12px}
 .group-or{display:flex;align-items:center;gap:12px;margin:0 0 12px;color:hsl(var(--muted-foreground));font-size:12px;line-height:16px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .group-or::before,.group-or::after{content:"";flex:1;height:1px;background:hsl(var(--border))}
@@ -100,11 +93,9 @@ button,input,textarea{font-family:inherit}
 @media (max-width:640px){.dialog-overlay{padding:6vh 8px 8px}.dialog{padding:16px}}
 .dialog-foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .change{display:flex;flex-direction:column;gap:2px;padding:8px 12px;overflow-wrap:anywhere}
-/* settings that were changed elsewhere while there are edits here */
 .toast{position:fixed;z-index:50;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;width:calc(100% - 32px);max-width:26rem;border:1px solid hsl(var(--border));border-radius:var(--radius);background:hsl(var(--background));color:hsl(var(--foreground));padding:14px 16px;box-shadow:0 10px 30px rgb(0 0 0/.18);animation:select-in .15s ease-out}
 .toast p{margin:0;font-size:14px;line-height:20px}
 
-/* ---- Switch, Checkbox, Radio group ---- */
 .switch{display:inline-flex;flex:none;width:48px;height:28px;align-items:center;border:2px solid transparent;border-radius:9999px;padding:0;background:hsl(var(--input));cursor:pointer;transition:background-color .15s}
 .switch:focus-visible{outline:none;box-shadow:0 0 0 2px hsl(var(--background)),0 0 0 4px hsl(var(--ring))}
 .switch[data-state=checked]{background:hsl(var(--primary))}
@@ -115,13 +106,11 @@ button,input,textarea{font-family:inherit}
 .checkbox[data-state=checked]{background:hsl(var(--primary))}
 .checkbox svg{width:14px;height:14px}
 
-/* ---- Button group (SelectButtons of the shop): joined buttons, the chosen one is "default", the rest "secondary" ---- */
 .select-buttons{display:flex;height:36px;min-width:14rem;max-width:100%;justify-content:space-between;gap:2px;padding:3px;overflow:hidden;border-radius:var(--radius);background:hsl(var(--muted))}
 .select-buttons .btn{flex:1 1 auto;height:100%;border-radius:calc(var(--radius) - 3px);background:transparent;box-shadow:none;color:hsl(var(--muted-foreground));font-size:14px;transition-duration:.1s}
 .select-buttons .btn:hover{color:hsl(var(--foreground))}
 .select-buttons .btn[aria-checked=true]{background:hsl(var(--background));color:hsl(var(--foreground));box-shadow:var(--shadow-sm)}
 
-/* ---- Slider ---- */
 .slider{position:relative;display:flex;width:100%;height:32px;align-items:center;touch-action:none;user-select:none;cursor:pointer}
 .slider-track{position:relative;display:block;height:12px;width:100%;flex-grow:1;overflow:hidden;border-radius:9999px;background:hsl(var(--primary)/.2)}
 .slider-range{position:absolute;display:block;height:100%;background:hsl(var(--primary))}
@@ -130,7 +119,6 @@ button,input,textarea{font-family:inherit}
 .slider-line{display:flex;align-items:center;gap:10px}
 .slider-line .slider{flex:1 1 0;width:auto;min-width:0}
 .slider-end{flex:none;color:hsl(var(--muted-foreground));font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
-/* shadcn InputGroup: one border and one focus ring around the number and its unit */
 .duration{display:flex;align-items:center;overflow:hidden;height:36px;border:1px solid hsl(var(--input));border-radius:calc(var(--radius) - 2px);background:hsl(var(--background));box-shadow:var(--shadow-sm);transition:color .15s,box-shadow .15s}
 .duration:has(.duration-input:focus-visible){box-shadow:0 0 0 1px hsl(var(--ring))}
 .duration .duration-input{flex:none;height:100%;border:0;border-radius:0;background:transparent;box-shadow:none}
@@ -151,10 +139,8 @@ button,input,textarea{font-family:inherit}
 .chip-add{flex:none}
 .slider-input{flex:none;width:auto;padding:0 10px;text-align:right;font-variant-numeric:tabular-nums}
 
-/* ---- Picker: entries of a data source, chosen as chips, searched in an input with a list under it ---- */
 .picker{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%}
 .picker-input{width:100%;max-width:24rem}
-/* one choice is a select: what is chosen is in the trigger, the search is in the list it opens */
 .picker-single{display:flex;align-items:center;gap:8px;width:100%}
 .picker-single .picker-input{flex:1;justify-content:flex-start}
 .picker-single .picker-input>svg{margin-left:auto}
@@ -167,11 +153,10 @@ button,input,textarea{font-family:inherit}
 .picker-head{position:sticky;top:0;z-index:1;background:hsl(var(--popover))}
 .picker-head .pick-custom-host{position:static}
 .avatar{display:inline-flex;flex:none;align-items:center;justify-content:center;width:24px;height:24px;border-radius:9999px;background:hsl(var(--muted));color:hsl(var(--muted-foreground));font-size:11px;line-height:1;font-weight:600;object-fit:cover;overflow:hidden;outline:1px solid hsl(var(--border));outline-offset:-1px}
-/* a name without a picture is its first letter on a colour of its own (from the name), clear of the grey of a chip or of a row under the pointer */
 .avatar.letter{--h:210;background:hsl(var(--h) 55% 88%);color:hsl(var(--h) 60% 26%);outline-color:hsl(var(--h) 40% 76%)}
 @media (prefers-color-scheme:dark){.avatar.letter{background:hsl(var(--h) 35% 26%);color:hsl(var(--h) 70% 86%);outline-color:hsl(var(--h) 30% 38%)}}
 .chip.has-avatar{padding-left:3px;gap:6px}
-.chip-sub{flex:none;white-space:nowrap;color:hsl(var(--muted-foreground));font-weight:400;font-size:12px} /* the id is not broken: the name gives way */
+.chip-sub{flex:none;white-space:nowrap;color:hsl(var(--muted-foreground));font-weight:400;font-size:12px}
 .chip.missing{color:hsl(var(--muted-foreground));background:hsl(var(--muted));font-weight:400}
 .pick-item{display:flex;align-items:center;gap:10px;border-radius:calc(var(--radius) - 4px);padding:6px 8px;font-size:14px;line-height:20px;cursor:pointer;user-select:none}
 .pick-item:hover,.pick-item.active{background:hsl(var(--accent));color:hsl(var(--accent-foreground))}
@@ -190,46 +175,38 @@ button,input,textarea{font-family:inherit}
 .pick-custom span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pick-custom[aria-disabled=true]{opacity:.5;cursor:default;background:transparent}
 
-/* ---- Counter: the quantity control of the shop (plus | input | minus), joined ---- */
 .counter{display:flex;flex:none;justify-content:space-between}
 .btn.counter-btn{background:hsl(var(--grey));color:hsl(var(--secondary-foreground))}
 .btn.counter-btn:hover{background:hsl(var(--grey-hover))}
 .counter-minus{border-radius:calc(var(--radius) - 2px) 0 0 calc(var(--radius) - 2px)}
 .counter-plus{border-radius:0 calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0}
-.counter-input{flex:none;min-width:2.4rem;padding:0;text-align:center;border-radius:0} /* the width is set from the longest value */
+.counter-input{flex:none;min-width:2.4rem;padding:0;text-align:center;border-radius:0}
 
-/* ---- Breadcrumb ---- */
-/* inline, so that the crumbs run on after the name and wrap like words; a chevron leads each crumb and never stays behind it */
 .breadcrumb-list{display:inline;margin:0;padding:0;list-style:none;font-size:14px;line-height:20px;color:hsl(var(--muted-foreground))}
 .breadcrumb-item{display:inline-block;white-space:nowrap;margin-left:6px}
 .breadcrumb-link{color:inherit;text-decoration:none;transition:color .15s}
 .breadcrumb-link:hover{color:hsl(var(--foreground))}
 .breadcrumb-page{font-weight:400;color:hsl(var(--foreground))}
 .breadcrumb-separator{margin-right:6px}
-.breadcrumb-separator svg{display:inline-block;width:14px;height:14px;vertical-align:-2px} /* on the baseline, its middle at the middle of the letters */
+.breadcrumb-separator svg{display:inline-block;width:14px;height:14px;vertical-align:-2px}
 @media (min-width:640px){.breadcrumb-item{margin-left:10px}.breadcrumb-separator{margin-right:10px}}
 nav[hidden],a.btn[hidden]{display:none}
-/* the breadcrumbs go on in the navbar right after the name, at their own (shadcn) size; what does not fit wraps to the next line */
 #crumbs{display:inline}
 #crumbs[hidden]{display:none}
 
 .actions[hidden]{display:none}
 
-/* ---- Card ---- */
 .card{overflow:hidden;border:1px solid hsl(var(--border));border-radius:calc(var(--radius) + 4px);background:hsl(var(--background));box-shadow:var(--shadow-sm)}
 
-/* ---- Page: a card per group; the hierarchy is the size of the heading and the faint icons before it ---- */
-/* the navbar is see-through over the hero; once the hero has gone under it, it gets its blur, its line and the name */
 .bar{position:sticky;top:0;z-index:10;border-bottom:1px solid transparent;transition:border-color .3s,background-color .3s,backdrop-filter .3s,-webkit-backdrop-filter .3s}
 .bar.stuck{border-bottom-color:hsl(var(--border));background:hsl(var(--background)/.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .bar-title{display:inline-block;font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.025em;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
 .bar.stuck .bar-title{opacity:1;transform:none}
 .bar-home{color:inherit;text-decoration:none;border-radius:calc(var(--radius) - 4px)}
 .bar-home:focus-visible{outline:none;box-shadow:0 0 0 1px hsl(var(--ring))}
-.bar:not(.stuck) .bar-home{pointer-events:none} /* the name is not there yet */
+.bar:not(.stuck) .bar-home{pointer-events:none}
 .hero{padding:0 0 36px}
 .hero[hidden]{display:none}
-/* until the first answer there is nothing to name: a spinner alone (a page that came with its values never shows it) */
 .spinner{display:none;width:56px;height:56px;margin:96px auto;border:5px solid hsl(var(--border));border-top-color:hsl(var(--foreground));border-radius:9999px;animation:spin .7s linear infinite}
 body.loading .spinner{display:block}
 body.loading .hero,body.loading .bar{display:none}
@@ -237,34 +214,28 @@ body.loading .hero,body.loading .bar{display:none}
 .hero-title{margin:0;font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-.035em;overflow-wrap:anywhere}
 .hero-desc{margin:14px 0 0;max-width:38rem;font-size:20px;line-height:1.5;font-weight:450;white-space:pre-line;color:hsl(var(--foreground)/.85)}
 .hero-desc:empty{display:none}
-.action{width:6.5rem} /* the same width for both buttons */
-/* saving: a spinner in place of what Save says; the button keeps its size */
+.action{width:6.5rem}
 .action.busy{position:relative}
 .action.busy>*{visibility:hidden}
 .action.busy::after{content:"";position:absolute;top:50%;left:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border:2px solid currentColor;border-top-color:transparent;border-radius:9999px;animation:spin .7s linear infinite}
 #root[inert]{opacity:.6}
 .action svg{display:none;width:16px;height:16px}
-/* what a server that hosts the page adds to it: a way back before the name; in the title block, and in the navbar when
-   that has come with the name */
 .bar-back{flex:none;width:32px;padding:0;border-radius:9999px;box-shadow:none;text-decoration:none}
 .bar-back[hidden]{display:none}
-.bar .bar-back{transition:opacity .3s,transform .3s,visibility .3s} /* goes and comes as the name beside it does */
+.bar .bar-back{transition:opacity .3s,transform .3s,visibility .3s}
 .bar:not(.stuck) .bar-back{opacity:0;transform:translateY(6px);visibility:hidden}
 .hero-head .bar-back svg{display:block}
 .bar-back svg{width:16px;height:16px}
-/* in the title block the arrow is centred where the weight of the name is: a little under the middle of its line, the
-   lower case letters pull it down */
 .hero-head{display:flex;align-items:center;gap:12px}
 .hero-head .bar-back{position:relative;top:2px;width:30px;height:30px}
 .hero-head .hero-title{min-width:0}
 .bar-in{display:flex;min-height:64px;max-width:768px;align-items:center;justify-content:space-between;gap:12px;margin:0 auto;padding:12px 24px}
-.title{flex:1;min-width:0;line-height:20px} /* the name and the crumbs are one line of text: the same baseline, and a wrap goes on under the name */
+.title{flex:1;min-width:0;line-height:20px}
 .actions{display:flex;flex:none;gap:8px}
 main{max-width:768px;margin:0 auto;padding:32px 24px calc(64px + env(safe-area-inset-bottom))}
 
-/* levels: 1 is the biggest, every next level is smaller */
 .group.level-1{margin-top:56px}
-.group.level-2{margin-top:20px} /* a child sits close to the parent it belongs to */
+.group.level-2{margin-top:20px}
 .group.level-3{margin-top:16px}
 #root>:first-child,.page>:first-child{margin-top:0}
 .group-head{margin-bottom:8px}
@@ -272,7 +243,6 @@ main{max-width:768px;margin:0 auto;padding:32px 24px calc(64px + env(safe-area-i
 .level-1>.group-head>.heading{font-size:24px;line-height:32px}
 .level-2>.group-head>.heading{font-size:20px;line-height:28px}
 .level-3>.group-head>.heading{font-size:16px;line-height:24px}
-/* the depth is told by a faint "child of" icon (lucide corner-down-right) before the heading: one for the 2nd level, two for the 3rd */
 .heading{display:flex;align-items:center}
 .depth{display:inline-flex;align-items:center;flex:none;gap:6px;margin-right:12px;color:hsl(var(--muted-foreground));opacity:.55}
 .depth .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
@@ -295,21 +265,20 @@ main{max-width:768px;margin:0 auto;padding:32px 24px calc(64px + env(safe-area-i
 
 .field{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:14px 20px;box-shadow:inset 0 1px 0 hsl(var(--border))}
 .card>.field:first-child{box-shadow:none}
-/* a Rule of a targeting: one list at a time, Only or Except, switched in the row of its search (both are shown, one under the other, only when both hold something) */
 .field[hidden]{display:none}
 .rule-line{display:flex;align-items:center;gap:8px;width:100%}
 .rule-line .picker-input{flex:1;min-width:0}
 .card.rule.single .select-buttons{flex:none}
 .card.rule.single>.field{min-height:0;box-shadow:none}
-.card.rule.single .label{display:none} /* the switch says which it is */
-.rows>.field{padding:12px 0;box-shadow:none} /* the fields of the root have no card around them */
+.card.rule.single .label{display:none}
+.rows>.field{padding:12px 0;box-shadow:none}
 
 .field-block{flex-direction:column;align-items:stretch;gap:8px;min-height:0}
 .field-text{display:grid;min-width:0;gap:4px}
 .history{display:inline-flex;flex:none;margin-left:6px;vertical-align:-2px;border-radius:calc(var(--radius) - 4px);color:hsl(var(--muted-foreground));opacity:.6}
 .history:hover,.history:focus-visible{opacity:1;color:hsl(var(--foreground))}
 .history svg{width:14px;height:14px}
-.label{font-size:16px;line-height:1;font-weight:500;overflow-wrap:anywhere} /* the same size on every level: only headings change */
+.label{font-size:16px;line-height:1;font-weight:500;overflow-wrap:anywhere}
 .field.dirty .label::after{content:"*";margin-left:4px;color:hsl(var(--orange));font-weight:700}
 .description{margin:0;color:hsl(var(--muted-foreground));font-size:14px;line-height:1.25}
 .message{margin:0;color:hsl(var(--destructive));font-size:14px;line-height:1.25;font-weight:500}
@@ -321,7 +290,6 @@ main{max-width:768px;margin:0 auto;padding:32px 24px calc(64px + env(safe-area-i
 .banner{margin:0 0 16px;color:hsl(var(--destructive));font-size:14px}
 .auth{display:flex;gap:8px;max-width:24rem}
 
-/* Phones: same layout, the control stays opposite the name */
 @media (max-width:640px){
   .bar-in{min-height:56px;padding:10px 16px}
   .hero{padding:0 16px 24px}
@@ -330,7 +298,6 @@ main{max-width:768px;margin:0 auto;padding:32px 24px calc(64px + env(safe-area-i
   .hero-head .bar-back svg{width:14px;height:14px}
   .hero-desc{margin-top:10px;font-size:17px}
   .bar-title{font-size:18px}
-  /* icons instead of words on the buttons of the navbar */
   .action{width:36px;padding:0}
   .action svg{display:block}
   .action .btn-text{display:none}
@@ -340,22 +307,20 @@ main{max-width:768px;margin:0 auto;padding:32px 24px calc(64px + env(safe-area-i
   .group.level-2{margin-top:18px}
   .group.level-3{margin-top:14px}
   .group-head,.feature-add{padding:0 16px}
-  .target-group .group-head,.target-group .feature-add{padding:0} /* the card has its own */
+  .target-group .group-head,.target-group .feature-add{padding:0}
   .card{border-radius:0;border-left:0;border-right:0;box-shadow:none}
   .level-1>.group-head>.heading{font-size:20px;line-height:28px}
   .level-2>.group-head>.heading{font-size:18px;line-height:26px}
   .level-3>.group-head>.heading{font-size:16px;line-height:24px}
-  /* the name and its control share a line; a control that does not fit goes under the name */
   .field{flex-wrap:wrap;gap:8px 12px;padding:14px 16px}
   .rows>.field{padding:12px 16px}
   .field-text{flex:1 1 6rem}
   .ctl{flex:0 1 auto;min-width:0;gap:8px}
   .w-field{width:100%;min-width:0}
   .select-buttons{min-width:0;width:auto;flex:1 1 auto}
-  .select-buttons .btn{min-width:0;padding:0 6px} /* many options still fit one line of the phone */
+  .select-buttons .btn{min-width:0;padding:0 6px}
   .ctl:has(.w-field){flex:1.5 1 11rem}
-  .ctl:has(.select-buttons){flex:1.5 1 auto} /* as wide as its buttons: many of them do not fit beside the name, so they wrap */
-  /* a slider always gets a line of its own: the track, its ends and the number need the room */
+  .ctl:has(.select-buttons){flex:1.5 1 auto}
   .field:has(.w-slider){flex-direction:column;align-items:stretch;gap:10px}
   .field:has(.w-slider) .field-text,.field:has(.w-slider) .ctl{flex:none}
   .field:has(.w-slider) .ctl{width:100%}
@@ -394,10 +359,10 @@ let signature = null;
 let authShown = false;
 let saving = false;
 let groupMeta = new Map();
-const rows = new Map();    // key -> {el, apply(field), discard(), fail(message)}
-const groupEls = new Map(); // group key -> {section, node, summary}: what can be folded and told about
-const featureEls = [];     // {section, node} of the features on the page: folded while they are off
-const pending = new Map(); // key -> edited, not yet saved value
+const rows = new Map();
+const groupEls = new Map();
+const featureEls = [];
+const pending = new Map();
 
 function el(tag, props, ...kids) {
   const e = document.createElement(tag);
@@ -406,7 +371,6 @@ function el(tag, props, ...kids) {
   return e;
 }
 
-// Icons: Radix (select, checkbox) and Feather (counter), as the shop uses them. Static markup only.
 const ICON = {
   chevronDown: '<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3.13523 6.15803C3.3241 5.95657 3.64052 5.94637 3.84197 6.13523L7.5 9.56464L11.158 6.13523C11.3595 5.94637 11.6759 5.95657 11.8648 6.15803C12.0536 6.35949 12.0434 6.67591 11.842 6.86477L7.84197 10.6148C7.64964 10.7951 7.35036 10.7951 7.15803 10.6148L3.15803 6.86477C2.95657 6.67591 2.94637 6.35949 3.13523 6.15803Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>',
   check: '<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11.4669 3.72684C11.7558 3.91574 11.8369 4.30308 11.648 4.59198L7.39799 11.092C7.29783 11.2452 7.13556 11.3467 6.95402 11.3699C6.77247 11.3931 6.58989 11.3355 6.45446 11.2124L3.70446 8.71241C3.44905 8.48022 3.43023 8.08494 3.66242 7.82953C3.89461 7.57412 4.28989 7.55529 4.5453 7.78749L6.75292 9.79441L10.6018 3.90792C10.7907 3.61902 11.178 3.53795 11.4669 3.72684Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>',
@@ -424,9 +388,6 @@ const ICON = {
 };
 const icon = (name) => { const t = document.createElement("template"); t.innerHTML = ICON[name]; return t.content.firstChild; };
 
-// A server that hosts the page for the apps (tuneboard) says in #host-data what it adds: {home: {title, href},
-// history: "/…{key}…"} (the history of a setting, a group or a feature). The page of an app on its own has null there. Only
-// addresses on this site are followed.
 const hosting = JSON.parse($("host-data").textContent) || {};
 const onSite = (address) => typeof address === "string" && /^\/(?![\/\\])/.test(address);
 
@@ -447,8 +408,6 @@ function showHost() {
     $("heroHead").prepend(inTitle);
   }
 }
-
-// ---- components (each returns {el, set(value)}) ----
 
 function Button({ variant = "default", size = "default", className = "", ...props }, ...kids) {
   return el("button", { type: "button", ...props, className: `btn btn-${variant} size-${size} ${className}`.trim() }, ...kids);
@@ -487,7 +446,6 @@ function Checkbox(onChange) {
   return { el: root, set };
 }
 
-// Joined buttons, as the shop's SelectButtons: the chosen one is the "default" variant, the others "secondary".
 function ButtonGroup(options, onChange) {
   const buttons = new Map();
   const group = el("div", { className: "select-buttons", role: "radiogroup" });
@@ -507,7 +465,6 @@ function ButtonGroup(options, onChange) {
   return { el: group, set };
 }
 
-// multi: the list stays open and each pick is switched on or off (isOn says which are on); the trigger shows only the placeholder
 function Select(options, onChange, { multi = false, isOn = () => false, placeholder = "" } = {}) {
   let value = "";
   let menu = null;
@@ -551,7 +508,6 @@ function Select(options, onChange, { multi = false, isOn = () => false, placehol
       item.mark = mark;
       return item;
     });
-    // a multiple choice is searched, as a list of a source is
     const search = multi ? Input({ className: "select-search", placeholder: "Search…", spellcheck: false }) : null;
     if (search) {
       search.oninput = () => {
@@ -563,7 +519,6 @@ function Select(options, onChange, { multi = false, isOn = () => false, placehol
     document.body.append(menu);
     trigger.setAttribute("aria-expanded", "true");
 
-    // below the trigger, or above when there is no room
     const r = trigger.getBoundingClientRect();
     menu.style.minWidth = r.width + "px";
     const room = innerHeight - r.bottom - 8;
@@ -605,7 +560,7 @@ function Select(options, onChange, { multi = false, isOn = () => false, placehol
 }
 
 function Slider({ min, max, step, onChange }) {
-  const W = 16; // the thumb is w-4
+  const W = 16;
   let value = min;
   const range = el("span", { className: "slider-range" });
   const thumb = el("span", { className: "slider-thumb", role: "slider", tabIndex: 0 });
@@ -638,10 +593,6 @@ function Slider({ min, max, step, onChange }) {
   return { el: root, set(v) { value = clamp(v); render(); } };
 }
 
-// A number typed as text (digits only), as the shop does it.
-// min and max are kept as the counter keeps them: a number above max is cut at once (more digits can only make
-// it bigger); one below min is allowed while typing ("1" on the way to "15") and fixed when the field is left.
-// min and max may be functions (the limits move with a unit); plain draws a float without trailing zeros.
 const trimNum = (x) => Number(x).toFixed(9).replace(/\.?0+$/, "");
 function NumberInput({ type, decimals = 0, plain = false, empty = false, min, max, onChange = () => {}, className = "" }) {
   let value = 0;
@@ -649,7 +600,7 @@ function NumberInput({ type, decimals = 0, plain = false, empty = false, min, ma
   const lo = () => (typeof min === "function" ? min() : min);
   const hi = () => (typeof max === "function" ? max() : max);
   const clamp = (v) => Math.min(hi() ?? Infinity, Math.max(lo() ?? -Infinity, v));
-  const fmt = (v) => (type === "int" ? String(v) : plain ? trimNum(v) : Number(v).toFixed(decimals)); // 0.2 is drawn "0.20": the same width
+  const fmt = (v) => (type === "int" ? String(v) : plain ? trimNum(v) : Number(v).toFixed(decimals));
   const pattern = type === "int" ? /^-?\d*$/ : /^-?\d*\.?\d*$/;
   const input = Input({ className, inputMode: type === "int" ? "numeric" : "decimal" });
   const show = (v) => { input.value = last = fmt(v); };
@@ -659,11 +610,11 @@ function NumberInput({ type, decimals = 0, plain = false, empty = false, min, ma
     const n = Number(input.value);
     if (input.value === "" || input.value === "-" || input.value === "." || Number.isNaN(n)) return;
     value = n;
-    if (hi() != null && n > hi()) { value = hi(); show(value); } // typed past the top: stays at the top
+    if (hi() != null && n > hi()) { value = hi(); show(value); }
     onChange(value);
   };
-  input.onblur = () => { // "1." -> "1.00", "" -> the value, 0.255 -> 0.26, 3 with min 5 -> 5
-    if (empty && input.value === "") return; // a field to add a value with: blank stays blank
+  input.onblur = () => {
+    if (empty && input.value === "") return;
     let v = type === "float" ? Number(Number(value).toFixed(decimals)) : value;
     v = clamp(v);
     if (v !== value) { value = v; onChange(v); }
@@ -679,10 +630,9 @@ function NumberInput({ type, decimals = 0, plain = false, empty = false, min, ma
   };
 }
 
-// A duration: a number (digits only, within the limits) and its unit. The wire value stays a Go duration string.
-const UNITS = [["ns", "ns", 1], ["µs", "us", 1e3], ["ms", "ms", 1e6], ["s", "s", 1e9], ["min", "m", 6e10], ["h", "h", 3.6e12]]; // label, Go suffix, nanoseconds
+const UNITS = [["ns", "ns", 1], ["µs", "us", 1e3], ["ms", "ms", 1e6], ["s", "s", 1e9], ["min", "m", 6e10], ["h", "h", 3.6e12]];
 const GO_UNIT = { ns: 1, us: 1e3, "µs": 1e3, "μs": 1e3, ms: 1e6, s: 1e9, m: 6e10, h: 3.6e12 };
-function parseDur(s) { // "1h30m", "500ms", "1.5s" -> nanoseconds (NaN when it is not a duration)
+function parseDur(s) {
   if (typeof s !== "string") return NaN;
   const neg = s.startsWith("-");
   const t = s.replace(/^[-+]/, "");
@@ -694,12 +644,12 @@ function parseDur(s) { // "1h30m", "500ms", "1.5s" -> nanoseconds (NaN when it i
 function Duration({ min, max, onChange }) {
   const lo = min != null ? parseDur(min) : null;
   const hi = max != null ? parseDur(max) : null;
-  const unitOf = (ns) => { // the biggest unit that divides the value evenly
+  const unitOf = (ns) => {
     if (!ns) return 3;
     for (let i = UNITS.length - 1; i > 0; i--) if (ns % UNITS[i][2] === 0) return i;
     return 0;
   };
-  let first = lo > 0 ? unitOf(lo) : 0; // no unit smaller than the minimum or bigger than the maximum is offered
+  let first = lo > 0 ? unitOf(lo) : 0;
   const last = hi > 0 ? unitOf(hi) : UNITS.length - 1;
   if (first > last) first = last;
   let idx = Math.min(last, Math.max(first, 3));
@@ -709,12 +659,11 @@ function Duration({ min, max, onChange }) {
   const num = NumberInput({ type: "float", plain: true, min: lo == null ? undefined : () => lo / per(), max: hi == null ? undefined : () => hi / per(), className: "duration-input", onChange: emit });
   const unit = Select(UNITS.slice(first, last + 1).map((u) => u[0]), (name) => {
     idx = UNITS.findIndex((u) => u[0] === name);
-    const v = Math.min(hi == null ? Infinity : hi / per(), Math.max(lo == null ? -Infinity : lo / per(), num.value)); // the same number, in the new unit, kept within the limits
+    const v = Math.min(hi == null ? Infinity : hi / per(), Math.max(lo == null ? -Infinity : lo / per(), num.value));
     num.set(v);
     emit();
   });
   unit.el.classList.add("unit-select");
-  // the width comes from the longest number the field can hold and the longest unit, so nothing moves while typing or switching
   const range = UNITS.slice(first, last + 1);
   const digits = Math.max(...range.map((u) => (hi == null ? 8 : trimNum(hi / u[2]).length)));
   num.el.style.width = `calc(${digits}ch + 24px)`;
@@ -723,7 +672,7 @@ function Duration({ min, max, onChange }) {
     el: el("div", { className: "duration" }, num.el, unit.el),
     set(v) {
       const d = parseDur(v);
-      if (Number.isNaN(d) || d === ns) return; // it is what the field already holds
+      if (Number.isNaN(d) || d === ns) return;
       ns = d;
       idx = Math.min(last, Math.max(first, unitOf(d)));
       unit.set(UNITS[idx][0]);
@@ -732,7 +681,6 @@ function Duration({ min, max, onChange }) {
   };
 }
 
-// A list or a set: a control of the item's own type to add one, and under it the items as removable chips.
 function Chips(f, onChange) {
   const isSet = f.type === "set";
   const prec = f.precision;
@@ -770,18 +718,17 @@ function Chips(f, onChange) {
     return true;
   }
 
-  // the control that makes the next item; take() returns it (or undefined while the control holds nothing)
   let take = () => undefined;
   let clear = () => {};
   let control;
   let focusable;
-  let add_ = null; // only a duration has a button: its two parts have no way to say "this one"
-  let commits = true; // the item is taken when Enter is pressed or the control is left
+  let add_ = null;
+  let commits = true;
   if (f.item === "int" || f.item === "float") {
     const num = NumberInput({ type: f.item, plain: true, empty: true, min: f.min, max: f.max, className: "chip-input" });
     control = num.el;
     focusable = num.el;
-    take = () => { if (!num.filled) return undefined; num.el.blur(); return num.value; }; // blur applies the limits
+    take = () => { if (!num.filled) return undefined; num.el.blur(); return num.value; };
     clear = () => num.clear();
   } else if (f.item === "string") {
     const input = Input({ className: "chip-input" });
@@ -797,7 +744,7 @@ function Chips(f, onChange) {
     take = () => cur;
     add_ = Button({ variant: "secondary", className: "chip-add", ariaLabel: "Add" }, "Add");
     commits = false;
-  } else { // an enum, or true/false: a multiple choice, nothing is chosen at first
+  } else {
     const options = f.item === "bool" ? ["true", "false"] : f.enum;
     const val = (o) => (f.item === "bool" ? o === "true" : o);
     const toggle = (o) => {
@@ -812,7 +759,7 @@ function Chips(f, onChange) {
   const adder = {
     disabled(on) { if (add_) add_.disabled = on; if (focusable) focusable.disabled = on; },
   };
-  let busy = false; // taking a number blurs it, which takes it again
+  let busy = false;
   const submit = () => {
     if (busy) return;
     busy = true;
@@ -830,16 +777,13 @@ function Chips(f, onChange) {
     focusable.addEventListener("blur", submit);
   }
 
-  const root = el("div", { className: "chips-box" }, el("div", { className: "adder" }, control, ...(add_ ? [add_] : [])), chips); // the input on top, the list under it
+  const root = el("div", { className: "chips-box" }, el("div", { className: "adder" }, control, ...(add_ ? [add_] : [])), chips);
   render();
   return { el: root, set(v) { items = isSet ? [...v].sort(order) : [...v]; render(); } };
 }
 
-// Entries of a data source: the ids a setting holds, chosen from a list that opens under an input as you type. The
-// setting keeps only ids (a set or a list of them, or one that may be null); the names and pictures are asked of the
-// source: /items for the chosen ones, /search for the list.
-const entries = new Map(); // "source id" -> {id, name, image}, what the source said, kept for the chips
-const pageCache = new Map(); // a page of a search -> {at, data}: opening the list again or typing the same thing asks the source nothing
+const entries = new Map();
+const pageCache = new Map();
 const PAGE_TTL = 30000;
 const PAGE_CACHE_MAX = 100;
 const entryKey = (source, id) => source + "\u0000" + id;
@@ -848,7 +792,7 @@ const safeImage = (src) => (/^(https:\/\/|data:image\/)/i.test(src || "") ? src 
 function Avatar(entry) {
   const fallback = () => {
     const name = entry.name || "";
-    let h = 0; // the colour is the name's: the same one every time
+    let h = 0;
     for (const c of name + String(entry.id)) h = (h * 31 + c.codePointAt(0)) % 360;
     const e = el("span", { className: "avatar letter", textContent: ([...name][0] || "#").toUpperCase() });
     e.style.setProperty("--h", h);
@@ -857,16 +801,16 @@ function Avatar(entry) {
   const src = safeImage(entry.image);
   if (!src) return fallback();
   const img = el("img", { className: "avatar", src, alt: "", width: 24, height: 24, loading: "lazy", referrerPolicy: "no-referrer" });
-  img.onerror = () => img.replaceWith(fallback()); // a picture that does not load is a letter
+  img.onerror = () => img.replaceWith(fallback());
   return img;
 }
 
 function Picker(f, onChange) {
   const multi = f.type === "set" || f.type === "list";
-  const kind = multi ? f.item : f.type; // "int" or "string"
+  const kind = multi ? f.item : f.type;
   const order = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
   let ids = [];
-  let ready = false; // the chosen ones are looked up once, then only the new ones
+  let ready = false;
   const known = (id) => entries.get(entryKey(f.source, id));
   const full = () => multi && f.maxlen != null && ids.length >= f.maxlen;
   const value = () => (multi ? ids.slice() : ids.length ? ids[0] : null);
@@ -874,16 +818,14 @@ function Picker(f, onChange) {
   const chips = el("div", { className: "chips" });
   const input = Input({ className: multi ? "picker-input" : "select-search", placeholder: "Search…", autocomplete: "off", spellcheck: false });
   input.setAttribute("aria-autocomplete", "list");
-  // many: the input on top, the list of the chosen under it. One: a select, the input is in its list
   const shown = el("span", { className: "picker-value" });
   const trigger = multi ? null : el("button", { type: "button", className: "select-trigger picker-input" }, shown, icon("chevronDown"));
   const clear = !multi && f.optional ? el("button", { type: "button", className: "chip-x" }, icon("luX")) : null;
-  const anchor = trigger || input; // what the list opens under
+  const anchor = trigger || input;
   anchor.setAttribute("role", "combobox");
   anchor.setAttribute("aria-expanded", "false");
   const root = multi ? el("div", { className: "picker" }, input, chips) : el("div", { className: "picker-single" }, trigger, ...(clear ? [clear] : []));
 
-  // a chosen one: its picture, name and id; the id alone when the name is not known
   const drawn = (id) => {
     const e = known(id);
     return e
@@ -917,8 +859,7 @@ function Picker(f, onChange) {
     }
   }
 
-  // the names of the chosen ids that are not known yet
-  const lookedUp = new Set(); // ids the source was asked about
+  const lookedUp = new Set();
   async function resolve() {
     const need = ids.filter((id) => !known(id) && !lookedUp.has(id));
     for (let i = 0; i < need.length; i += 50) {
@@ -926,24 +867,22 @@ function Picker(f, onChange) {
       try {
         const data = await api("GET", "sources/" + encodeURIComponent(f.source) + "/items?" + part.map((id) => "id=" + encodeURIComponent(id)).join("&"));
         for (const e of data.items) entries.set(entryKey(f.source, e.id), e);
-        part.forEach((id) => lookedUp.add(id)); // the ones the source did not return are drawn as not found
+        part.forEach((id) => lookedUp.add(id));
       } catch (e) {
         if (e instanceof AuthError) return;
-        // the source is not reachable: the ids stay as they are, and are asked again next time
       }
     }
     render();
   }
 
-  // ---- the list under the input ----
   let menu = null;
   let results = [];
   let query = "";
-  let state = "idle"; // idle | loading | error
+  let state = "idle";
   let active = -1;
-  let more = false;     // the source has entries after the ones listed: they are read as the list is scrolled to its end
-  let nextToken;        // a source that is read by a token says where its next page is (undefined: it takes an offset)
-  let paging = false;   // the next page is on its way
+  let more = false;
+  let nextToken;
+  let paging = false;
   let pageError = false;
   let pointer = { x: -1, y: -1 };
   let timer = 0;
@@ -964,14 +903,12 @@ function Picker(f, onChange) {
     menu.style.top = (up ? r.top - Math.min(h, above) - 4 : r.bottom + 4) + "px";
   }
 
-  // what was typed, as an id of this setting (undefined when it is not one): a number for an integer id, any text for a string
   function typedId() {
     const text = input.value.trim();
     if (kind === "string") return text === "" ? undefined : text;
     return /^-?\d+$/.test(text) && Number.isSafeInteger(Number(text)) ? Number(text) : undefined;
   }
 
-  // "add as typed": for a setting that takes an id the source does not know too, always on top, whatever was found
   function renderCustom() {
     const host = menu.querySelector(".pick-custom-host");
     host.replaceChildren();
@@ -982,7 +919,7 @@ function Picker(f, onChange) {
     if (already || (multi && full())) {
       row.setAttribute("aria-disabled", "true");
     } else {
-      row.onpointerdown = (ev) => ev.preventDefault(); // the input keeps its focus
+      row.onpointerdown = (ev) => ev.preventDefault();
       row.onclick = () => addCustom();
     }
     host.append(row);
@@ -997,7 +934,7 @@ function Picker(f, onChange) {
     close(true);
     render();
     onChange(value());
-    resolve(); // the source may know it after all: the name is then shown
+    resolve();
   }
 
   function renderMenu() {
@@ -1012,9 +949,9 @@ function Picker(f, onChange) {
         el("span", { className: "pick-check" }));
       row.setAttribute("aria-selected", String(chosen));
       if (chosen) row.querySelector(".pick-check").append(icon("check"));
-      row.onpointerdown = (ev) => ev.preventDefault(); // the input keeps its focus
+      row.onpointerdown = (ev) => ev.preventDefault();
       row.onclick = () => choose(e);
-      row.onmousemove = (ev) => { // only a real move of the mouse: the browser also fires it when the list changes under a still pointer
+      row.onmousemove = (ev) => {
         if (ev.clientX === pointer.x && ev.clientY === pointer.y) return;
         pointer = { x: ev.clientX, y: ev.clientY };
         if (active !== i) { active = i; renderMenu(); }
@@ -1031,14 +968,13 @@ function Picker(f, onChange) {
     } else if (paging) view.append(el("div", { className: "pick-note", textContent: "Loading…" }));
     if (active >= 0) input.setAttribute("aria-activedescendant", "pick-" + f.key + "-" + active); else input.removeAttribute("aria-activedescendant");
     place();
-    // a page that does not fill the list leaves nothing to scroll: the next one is read without waiting for it
     if (more && !paging && !pageError && state === "idle" && menu.scrollHeight <= menu.clientHeight + 48) loadMore();
   }
 
   function search(delay) {
     clearTimeout(timer);
     timer = setTimeout(async () => {
-      ctrl?.abort(); // an answer to what was typed before is of no use any more
+      ctrl?.abort();
       ctrl = new AbortController();
       const mine = ++seq;
       query = input.value.trim();
@@ -1067,10 +1003,8 @@ function Picker(f, onChange) {
     }, delay);
   }
 
-  // a source that takes a token is asked for the page after the token, one that takes an offset for the one after that many
   const searchPath = (offset, token) => "sources/" + encodeURIComponent(f.source) + "/search?limit=20&q=" + encodeURIComponent(query) +
     (token ? "&after=" + encodeURIComponent(token) : "&offset=" + offset);
-  // a page of the search: from the cache while it is fresh, else from the source (which may limit how often it is asked)
   async function fetchPage(offset, token) {
     const path = searchPath(offset, token);
     const hit = pageCache.get(path);
@@ -1078,11 +1012,10 @@ function Picker(f, onChange) {
     const data = await api("GET", path, undefined, ctrl.signal);
     pageCache.delete(path);
     pageCache.set(path, { at: Date.now(), data });
-    if (pageCache.size > PAGE_CACHE_MAX) pageCache.delete(pageCache.keys().next().value); // the oldest goes
+    if (pageCache.size > PAGE_CACHE_MAX) pageCache.delete(pageCache.keys().next().value);
     return data;
   }
 
-  // the next page of the same search, when the list is scrolled to its end
   async function loadMore() {
     if (!menu || !more || paging || pageError || state !== "idle") return;
     const mine = seq;
@@ -1091,13 +1024,13 @@ function Picker(f, onChange) {
     try {
       const sent = nextToken;
       const data = await fetchPage(results.length, sent);
-      if (mine !== seq) return; // another search has begun: it has reset these
+      if (mine !== seq) return;
       const have = new Set(results.map((e) => e.id));
-      const fresh = data.items.filter((e) => !have.has(e.id)); // a source that changed meanwhile may repeat one
+      const fresh = data.items.filter((e) => !have.has(e.id));
       fresh.forEach((e) => entries.set(entryKey(f.source, e.id), e));
       results = results.concat(fresh);
       nextToken = data.next;
-      more = !!data.more && fresh.length > 0 && !(sent && data.next === sent); // a source that gives the same token again would be read for ever
+      more = !!data.more && fresh.length > 0 && !(sent && data.next === sent);
     } catch (e) {
       if (e.name === "AbortError" || e instanceof AuthError || mine !== seq) return;
       pageError = true;
@@ -1123,7 +1056,6 @@ function Picker(f, onChange) {
     if (!multi) input.focus({ preventScroll: true });
     search(0);
   }
-  // refocus: back to the trigger, when the list is closed from inside
   function close(refocus) {
     if (!menu) return;
     clearTimeout(timer);
@@ -1165,18 +1097,18 @@ function Picker(f, onChange) {
     trigger.onclick = () => (menu ? close(true) : open());
     trigger.onkeydown = (e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); } };
   }
-  input.addEventListener("input", () => { if (!menu) open(); else { renderMenu(); search(250); } }); // "add as typed" follows every key, the search waits
+  input.addEventListener("input", () => { if (!menu) open(); else { renderMenu(); search(250); } });
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       if (!menu) return open();
-      if (e.key === "ArrowDown" && active === results.length - 1 && more) return loadMore(); // the end of what is read: the next page, not the top
+      if (e.key === "ArrowDown" && active === results.length - 1 && more) return loadMore();
       if (results.length) { active = (active + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length; renderMenu(); menu.querySelector(".active")?.scrollIntoView({ block: "nearest" }); }
     } else if (e.key === "Enter") {
       if (!menu) return;
-      if ((e.ctrlKey || e.metaKey) && f.custom) { e.preventDefault(); addCustom(); } // the typed one, whatever was found
+      if ((e.ctrlKey || e.metaKey) && f.custom) { e.preventDefault(); addCustom(); }
       else if (active >= 0 && results[active]) { e.preventDefault(); choose(results[active]); }
-      else if (f.custom && state === "idle" && typedId() !== undefined) { e.preventDefault(); addCustom(); } // nothing found: the typed one
+      else if (f.custom && state === "idle" && typedId() !== undefined) { e.preventDefault(); addCustom(); }
     } else if (e.key === "Escape") {
       if (menu) { e.preventDefault(); close(true); }
     } else if (e.key === "Tab") close(true);
@@ -1194,14 +1126,12 @@ function Picker(f, onChange) {
   };
 }
 
-// The quantity control of the shop: plus | input | minus, joined.
 function Counter({ type, decimals, min, max, step, onChange }) {
   const round = (v) => Math.round(v * 1e10) / 1e10;
   const clamp = (v) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, v));
   const plus = Button({ variant: "secondary", size: "icon", className: "counter-btn counter-plus", ariaLabel: "Increase" }, icon("plus"));
   const minus = Button({ variant: "secondary", size: "icon", className: "counter-btn counter-minus", ariaLabel: "Decrease" }, icon("minus"));
   const num = NumberInput({ type, decimals, min, max, className: "counter-input", onChange: (v) => { refresh(); onChange(v); } });
-  // the width of the field comes from the longest value of the range, so the counter never changes size
   const drawn = (v) => (type === "int" ? String(v) : Number(v).toFixed(decimals));
   const longest = Math.max(3, ...[min, max].filter((x) => x != null).map((x) => drawn(x).length));
   num.el.style.width = longest + 1 + "ch";
@@ -1217,13 +1147,12 @@ function Counter({ type, decimals, min, max, step, onChange }) {
   return { el: el("div", { className: "counter" }, minus, num.el, plus), set(v) { num.set(v); refresh(); } };
 }
 
-// shadcn Breadcrumb: links to the parents, the current page last and not a link.
 function Breadcrumb(items, afterName = false) {
   const list = el("ol", { className: "breadcrumb-list" });
   items.forEach((it, i) => {
     const last = i === items.length - 1;
     const item = el("li", { className: "breadcrumb-item" });
-    if (i > 0 || afterName) { // a chevron before a crumb, inside it: the name (if it stands before) and the crumbs read as one line
+    if (i > 0 || afterName) {
       const sep = el("span", { className: "breadcrumb-separator", role: "presentation" }, icon("chevronRight"));
       sep.setAttribute("aria-hidden", "true");
       item.append(sep);
@@ -1236,7 +1165,6 @@ function Breadcrumb(items, afterName = false) {
   return list;
 }
 
-// 1, 2 or 5 times a power of ten, close to span/20: a comfortable step for a decimal range
 function niceStep(span) {
   const raw = span / 20;
   const p = 10 ** Math.floor(Math.log10(raw));
@@ -1244,10 +1172,6 @@ function niceStep(span) {
   return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
 }
 
-// ---- page ----
-
-// Relative URLs, so the page works under any mount prefix.
-// extra.headers are sent too, extra.response is told the response (for its headers); a 304 is answered with null.
 async function api(method, path, body, signal, extra = {}) {
   const headers = { ...extra.headers };
   if (token) headers.Authorization = "Bearer " + token;
@@ -1265,7 +1189,7 @@ async function api(method, path, body, signal, extra = {}) {
 }
 
 function showAuth() {
-  if (authShown) return; // the 5s refresh must not wipe what is being typed
+  if (authShown) return;
   authShown = true;
   const input = Input({ type: "password", placeholder: "API token" });
   const go = () => { token = input.value; sessionStorage.setItem("tunables-token", token); signature = null; authShown = false; load(); };
@@ -1274,22 +1198,20 @@ function showAuth() {
   rows.clear();
 }
 
-// The header shows Save / Discard only while there are unsaved edits.
 function updateBar() {
   const dirty = pending.size > 0 || groupsDirty();
   $("actions").hidden = !dirty && !saving;
   for (const b of $("actions").querySelectorAll("button")) b.disabled = saving;
   $("save").classList.toggle("busy", saving);
   $("save").ariaBusy = String(saving);
-  $("root").inert = saving; // nothing is edited while it is being saved
+  $("root").inert = saving;
   updateGroupMarks();
   watchChanges();
 }
 
-// ---- changes made elsewhere: edits are only saved over the values they were made over ----
-let base = null; // key -> value as JSON, as it was when the page was last without edits
+let base = null;
 let seen = new Map();
-let writes = 0;  // writes of this page: what was asked before one may not know of it
+let writes = 0;
 let staleToast = null;
 
 const valuesOf = (schema) => new Map([
@@ -1306,7 +1228,6 @@ function changedSince() {
 
 const revisions = (schema) => new Map([...(schema.fields || []), ...(schema.groupSets || [])].map((x) => [x.key, x.rev]));
 
-// what a write of this page has made of a setting is no change from elsewhere
 function written(key, next) {
   writes++;
   if (next?.key !== key) return;
@@ -1385,7 +1306,7 @@ function openChanged(changes = changedSince()) {
   }
   function onKey(e) {
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); done(); }
-    else if (e.key === "Tab") { // the focus stays in the dialog
+    else if (e.key === "Tab") {
       const focusable = [close, keep, drop];
       const i = focusable.indexOf(document.activeElement);
       e.preventDefault();
@@ -1415,7 +1336,6 @@ function tree(fields) {
   return root;
 }
 
-// "child of" dots before a heading: none for the 1st level, one for the 2nd, two for the 3rd.
 function depthMarker(level) {
   if (level < 2) return [];
   const m = el("span", { className: "depth" });
@@ -1423,7 +1343,6 @@ function depthMarker(level) {
   return [m];
 }
 
-// Which groups are folded: what the struct tag says, until the person opens or folds one (kept in the browser, by source).
 const collapseKey = (key) => ((lastData && lastData.meta && lastData.meta.name) || "") + "/" + key;
 function storedFolds() {
   try { return JSON.parse(localStorage.getItem("tunables-collapsed") || "{}"); } catch { return {}; }
@@ -1435,10 +1354,9 @@ function isCollapsed(key, meta) {
 function setCollapsed(key, value) {
   const all = storedFolds();
   all[collapseKey(key)] = value;
-  try { localStorage.setItem("tunables-collapsed", JSON.stringify(all)); } catch { /* a browser that keeps nothing: it is folded for this visit */ }
+  try { localStorage.setItem("tunables-collapsed", JSON.stringify(all)); } catch { }
 }
 
-// What a folded Rule says in its heading: "only rs, ua | except safari".
 function ruleSummary(node) {
   const values = (name) => {
     const r = node.rows.find((x) => x.name === name);
@@ -1455,14 +1373,12 @@ function ruleSummary(node) {
   return parts.join(" | ");
 }
 
-// A folded group still tells that something in it is not saved (an orange * after its name) and what a Rule holds.
 function updateGroupMarks() {
   const unsaved = [...pending.keys()];
   for (const g of groupEls.values()) {
     g.section.classList.toggle("dirty", unsaved.some((k) => k.startsWith(g.node.key + ".")));
     if (g.summary) g.summary.textContent = ruleSummary(g.node);
   }
-  // a feature that is off has its targeting folded: nothing is asked of who it is for
   for (const g of featureEls) {
     const r = g.node.rows.find((x) => x.name === "enabled");
     const on = r ? (pending.has(r.f.key) ? pending.get(r.f.key) : r.f.value) : true;
@@ -1470,16 +1386,12 @@ function updateGroupMarks() {
   }
 }
 
-// Opens the folded groups around a field, to show what is wrong with it.
 function revealGroups(key) {
   for (const g of groupEls.values()) {
     if (key.startsWith(g.node.key + ".") && g.section.classList.contains("collapsed")) g.section.querySelector(".group-toggle").click();
   }
 }
 
-// Groups nest as they do in the struct (up to 3 levels): a heading, a card with its fields, then its subgroups.
-// The hierarchy is the size of the heading and the faint "child of" dots before it; breadcrumbs are only at the top of a group's page.
-// The groups of a feature, one under another, then "Add group".
 function renderGroupList(node, level) {
   const gs = groupSetsOf().find((g) => g.key === node.key);
   const section = el("section", { className: "group group-list level-" + Math.min(level, 3) });
@@ -1492,7 +1404,7 @@ function renderGroupList(node, level) {
     return b;
   };
   const addGroupButton = addButton("Add group", () => addGroup(gs));
-  if (children.length >= 2) { // two groups or more: each is a card with a name
+  if (children.length >= 2) {
     children.forEach(([childName, child], i) => {
       if (i > 0) section.append(el("div", { className: "group-or", role: "separator" }, el("span", { textContent: "or" })));
       section.append(renderGroup(child, level, childName, false));
@@ -1500,12 +1412,11 @@ function renderGroupList(node, level) {
     section.append(message, el("div", { className: "feature-add" }, addGroupButton));
     return section;
   }
-  // one group (it was made by the first targeting) or none: the page does not show a group, only its rules
   if (children.length === 1) appendChildren(section, children[0][1], level, groupMeta.get(children[0][1].key) || {}, true);
   let row = section.lastElementChild?.classList.contains("feature-add") ? section.lastElementChild : null;
   if (!row) {
     row = el("div", { className: "feature-add" });
-    if (children.length === 0) { // the group is made when the first targeting is picked
+    if (children.length === 0) {
       const rules = gs.groups.filter((g) => g.rule);
       const pick = addButton("Add targeting", () => openDialog({
         title: "Add targeting",
@@ -1524,13 +1435,12 @@ function renderGroupList(node, level) {
     }
     section.append(row);
   }
-  if (children.length > 0) row.append(addGroupButton); // with no group only a targeting is added: it makes the first one
+  if (children.length > 0) row.append(addGroupButton);
   row.before(message);
   return section;
 }
-const groupMessages = new Map(); // key of a list -> the line that says what is wrong with it
+const groupMessages = new Map();
 
-// the switch of a feature goes in its heading, not in a row of its own
 function powerSwitch(node, title) {
   const enabled = node.rows.find((x) => x.name === "enabled" && x.f.type === "bool");
   if (!enabled) return null;
@@ -1543,7 +1453,6 @@ function powerSwitch(node, title) {
   return { power, messages: [...row.el.querySelectorAll(".message")] };
 }
 
-// a group somewhere inside a feature (the feature itself is not: it has a page)
 function inFeatureTree(key) {
   const parts = key.split(".");
   return parts.slice(0, -1).some((_, i) => (groupMeta.get(parts.slice(0, i + 1).join(".")) || {}).feature);
@@ -1555,21 +1464,19 @@ function renderGroup(node, level, name, inFeature = false, flat = false) {
   const title = meta.name || name;
   const section = el("section", { className: "group level-" + Math.min(level, 3) + (meta.rule ? " rule" : "") + (meta.feature ? " feature" : "") + (meta.targetGroup ? " target-group" : "") });
   if (level > 0) {
-    // a feature has a page, but nothing inside it does: no deeper
     let link = inFeatureTree(node.key)
       ? el("span", { className: "heading-link", textContent: title })
       : el("a", { className: "heading-link", href: "#/" + encodeURIComponent(node.key), title: "Open " + title }, title, icon("chevronRight"));
     let nameRow = null;
-    if (meta.targetGroup) { // a group of a feature has its name in the heading, to be changed there
+    if (meta.targetGroup) {
       const f = node.rows.find((x) => x.name === "name").f;
       nameRow = makeRow("Name", f);
       rows.set(f.key, nameRow);
       link = nameRow.el.querySelector("input");
       link.classList.add("group-name");
-      link.placeholder = meta.name; // nothing typed: "Group A", the name the server gives
+      link.placeholder = meta.name;
       link.setAttribute("aria-label", "Name of the group");
     }
-    // a group can be folded: by what its struct tag says (collapsed), until someone opens or folds it, which the browser remembers
     const folded = isCollapsed(node.key, meta);
     section.classList.toggle("collapsed", folded);
     const toggle = el("button", { type: "button", className: "group-toggle", ariaExpanded: String(!folded), ariaLabel: (folded ? "Expand " : "Collapse ") + title }, icon("chevronDown"));
@@ -1580,18 +1487,16 @@ function renderGroup(node, level, name, inFeature = false, flat = false) {
       toggle.setAttribute("aria-label", (now ? "Expand " : "Collapse ") + title);
       setCollapsed(node.key, now);
     };
-    const summary = meta.rule ? el("span", { className: "group-summary" }) : null; // what a folded Rule holds
+    const summary = meta.rule ? el("span", { className: "group-summary" }) : null;
     groupEls.set(node.key, { section, node, summary });
-    // a Rule of a feature is added from a list: here it is taken away again (what it held is emptied, saved with the rest)
     const removes = meta.rule && inFeature || meta.targetGroup;
     const remove = removes ? el("button", { type: "button", className: "group-toggle group-remove", ariaLabel: "Remove " + title, title: meta.targetGroup ? "Remove the group" : "Remove" }, icon("luX")) : null;
     if (remove) remove.onclick = () => (meta.targetGroup ? removeGroup(groupSetsOf().find((g) => g.key === meta.setKey), meta.groupId) : removeRule(node));
     const traffic = meta.targetGroup ? trafficButton(node) : meta.feature ? featureTraffic(node) : null;
     const enabled = meta.feature ? powerSwitch(node, title) : null;
     const power = enabled && enabled.power;
-    // a group of a feature is a card: no dots before its name; the rules in it have one, the card is their parent
     const marker = meta.targetGroup ? [] : meta.rule && inFeature && !flat ? depthMarker(2) : depthMarker(level);
-    const history = meta.feature || !inFeatureTree(node.key) ? historyLink(node.key, title) : null; // of all under it; inside a feature it is the feature's
+    const history = meta.feature || !inFeatureTree(node.key) ? historyLink(node.key, title) : null;
     const heading = el("h" + Math.min(level + 1, 4), { className: "heading" }, ...marker, link, ...(history ? [history] : []), ...(summary ? [summary] : []), ...(traffic ? [traffic] : []), ...(remove ? [remove] : []), ...(power ? [power] : []), toggle);
     const head = el("div", { className: "group-head" }, heading);
     if (meta.desc) head.append(el("p", { textContent: meta.desc }));
@@ -1605,10 +1510,9 @@ function renderGroup(node, level, name, inFeature = false, flat = false) {
   return section;
 }
 
-// The subgroups of a group. A feature shows the rules that hold something, or were added: the others are added from a list.
 function appendChildren(parent, node, level, meta, flat = false) {
   let children = [...node.groups];
-  if (meta.targetGroup) { // the rules that were added here come after the others, in the order they were added
+  if (meta.targetGroup) {
     const added = [...shownRules].map((key) => children.find(([, c]) => c.key === key)).filter(Boolean);
     children = [...children.filter(([, c]) => !shownRules.has(c.key)), ...added];
   }
@@ -1617,38 +1521,34 @@ function appendChildren(parent, node, level, meta, flat = false) {
     if (meta.targetGroup && rule && !isRuleActive(child)) continue;
     parent.append(renderGroup(child, level, childName, !!meta.targetGroup, flat));
   }
-  if (meta.targetGroup) { // under the rules, always: the share of the traffic, then the button that adds a rule
+  if (meta.targetGroup) {
     const add = featureAdd(node);
     if (add) parent.append(add);
   }
 }
 
-// the standard name of the n-th group, as the server gives it: "Group A" ... "Group Z", "Group AA"
 function groupLetters(n) {
   let letters = "";
   for (; n > 0; n = Math.floor((n - 1) / 26)) letters = String.fromCharCode(65 + ((n - 1) % 26)) + letters;
   return "Group " + letters;
 }
 
-// ---- the groups of a feature: one value on the server (features.x.groups), groups and fields of their own on the page ----
-const groupDrafts = new Map(); // key of a list -> [{id}]: the groups that were added here
-const groupDeleted = new Set(); // "list key \0 id": the groups that were taken away here
+const groupDrafts = new Map();
+const groupDeleted = new Set();
 const groupSetsOf = () => (lastData && lastData.schema.groupSets) || [];
 const deletedKey = (setKey, id) => setKey + "\u0000" + id;
 
-// the saved groups that were not taken away, then the new ones
 function groupItems(gs) {
   const kept = gs.items.filter((it) => !groupDeleted.has(deletedKey(gs.key, it.id)));
   return [...kept, ...(groupDrafts.get(gs.key) || []).map((d) => ({ id: d.id, name: "", percent: null, random: false, values: {}, draft: true }))];
 }
 
-// the schema with every group as groups and fields (features.x.groups.<id>.country.include)
 function expand(schema) {
   const fields = [...schema.fields];
   const groups = [...schema.groups];
   for (const gs of schema.groupSets || []) {
     groups.push({ key: gs.key, name: "Targeting", groupList: true, setKey: gs.key });
-    fields.push({ key: gs.key + ".#list", type: "string", ui: "input", name: "", value: "", default: "" }); // makes the node of the list
+    fields.push({ key: gs.key + ".#list", type: "string", ui: "input", name: "", value: "", default: "" });
     groupItems(gs).forEach((it, i) => {
       const base = gs.key + "." + it.id;
       groups.push({ key: base, name: it.name || groupLetters(i + 1), targetGroup: true, setKey: gs.key, groupId: it.id });
@@ -1669,7 +1569,6 @@ const groupSetDirty = (gs) =>
   [...pending.keys()].some((k) => underSet(gs, k));
 const groupsDirty = () => groupSetsOf().some(groupSetDirty);
 
-// the list as it goes to the server: what is empty is left out, a group with nothing in it too
 function composeGroups(gs) {
   const at = (key, saved) => (pending.has(key) ? pending.get(key) : saved);
   const groups = [];
@@ -1685,7 +1584,7 @@ function composeGroups(gs) {
       o[path[path.length - 1]] = v;
     }
     const percent = at(base + ".percent", it.percent ?? 100);
-    const share = percent < 100; // 100 is all of the traffic: nothing is kept
+    const share = percent < 100;
     if (Object.keys(targeting).length > 0 || share) {
       groups.push({ id: it.id, name: at(base + ".name", it.name), ...(share ? { percent } : {}), ...(share && at(base + ".split", it.random ? "random" : "murmurhash") === "random" ? { random: true } : {}), targeting });
     }
@@ -1715,12 +1614,9 @@ function removeGroup(gs, id) {
   updateBar();
 }
 
-// ---- the share of the traffic of a group: a button, and a dialog with its two fields ----
 const fieldOf = (node, name) => node.rows.find((x) => x.name === name);
 const valueOf = (r) => (pending.has(r.f.key) ? pending.get(r.f.key) : r.f.value);
 
-// the button of a feature that has no group or one: the share of the traffic is the feature's, so it is by its switch. With no
-// group it makes the first one (empty: it is not kept unless it has a share) and opens it.
 function featureTraffic(feature) {
   const list = [...feature.groups.values()].find((c) => (groupMeta.get(c.key) || {}).groupList);
   if (!list) return null;
@@ -1748,7 +1644,6 @@ function trafficButton(node) {
     return p ? valueOf(p) : 100;
   };
   const button = el("button", { type: "button", className: "group-toggle group-share-button", ariaLabel: "Traffic", title: "Traffic" });
-  // nothing is set: the settings icon; a share: a ring filled by it, the number, and how it is cut (a hash, or dice)
   const update = () => {
     const p = share();
     const random = fieldOf(node, "split") && valueOf(fieldOf(node, "split")) === "random";
@@ -1767,7 +1662,6 @@ function trafficButton(node) {
   return button;
 }
 
-// a dialog with the fields of a group (no list to pick from)
 function openPanel({ title, opener, rows: fieldRows, node, onClose }) {
   const overlay = el("div", { className: "dialog-overlay" });
   const close = el("button", { type: "button", className: "dialog-close", ariaLabel: "Close" }, icon("luX"));
@@ -1792,8 +1686,7 @@ function openPanel({ title, opener, rows: fieldRows, node, onClose }) {
   close.focus();
 }
 
-// ---- the rules of a feature: added from a list in a dialog ----
-const shownRules = new Set(); // the rules added in this visit that hold nothing yet
+const shownRules = new Set();
 
 const ruleValues = (node, name) => {
   const r = node.rows.find((x) => x.name === name);
@@ -1844,14 +1737,11 @@ function removeRule(node) {
   rebuild();
 }
 
-// Draws the page again from what it has (what is shown depends on more than the schema), keeping the unsaved edits.
 function rebuild() {
   signature = null;
   show(lastData.meta, lastData.schema);
 }
 
-// A dialog with a list to pick from, like the ones of the shop: a search, the rows (a name and what it is), Esc or a click outside closes it.
-// the items that have no section first, then each section's, in the order the sections come
 function bySection(items) {
   const order = [...new Set(items.map((it) => it.section || ""))];
   if (order.includes("")) order.splice(order.indexOf(""), 1), order.unshift("");
@@ -1874,7 +1764,7 @@ function openDialog({ title, description, searchPlaceholder, empty, opener, item
     list.replaceChildren();
     if (shown.length === 0) list.append(el("div", { className: "pick-note", textContent: items.length === 0 ? empty || "Nothing to add." : "Nothing found" }));
     shown.forEach((it, i) => {
-      if (it.section && (i === 0 || shown[i - 1].section !== it.section)) list.append(el("div", { className: "dialog-section", role: "presentation", textContent: it.section })); // a heading and a line over the section
+      if (it.section && (i === 0 || shown[i - 1].section !== it.section)) list.append(el("div", { className: "dialog-section", role: "presentation", textContent: it.section }));
       const row = el("div", { className: "dialog-item" + (i === active ? " active" : ""), role: "option" },
         el("span", { className: "dialog-item-name", textContent: it.name }),
         ...(it.desc ? [el("span", { className: "dialog-item-desc", textContent: it.desc })] : []));
@@ -1897,7 +1787,7 @@ function openDialog({ title, description, searchPlaceholder, empty, opener, item
       e.preventDefault();
       if (shown.length) { active = (active + (e.key === "ArrowDown" ? 1 : -1) + shown.length) % shown.length; render(); }
     } else if (e.key === "Enter" && shown[active]) { e.preventDefault(); const it = shown[active]; done(); onPick(it); }
-    else if (e.key === "Tab") { // the focus stays in the dialog
+    else if (e.key === "Tab") {
       const focusable = [close, search];
       const i = focusable.indexOf(document.activeElement);
       e.preventDefault();
@@ -1920,9 +1810,8 @@ function openDialog({ title, description, searchPlaceholder, empty, opener, item
   search.focus();
 }
 
-// The fields of a group go into a card; the ones of the root (no struct around them) are plain rows.
 function rowsCard(node, plain = false) {
-  const rule = !plain && (groupMeta.get(node.key) || {}).rule; // a Rule: Only or Except, one at a time
+  const rule = !plain && (groupMeta.get(node.key) || {}).rule;
   const card = el("div", { className: plain ? "rows" : "card" + (rule ? " rule" : "") });
   const made = node.rows.map((r) => {
     const row = makeRow(r.f.name || r.name, r.f);
@@ -1931,8 +1820,6 @@ function rowsCard(node, plain = false) {
   });
   const only = made.find((m) => m.name === "include");
   const except = made.find((m) => m.name === "exclude");
-  // A Rule holds one of the two as far as the page is concerned: a switch in the row of its search says which, and moves what
-  // is in the list to the other. (Both can be set through the API: then they are shown one under the other, as they are, with no switch.)
   if (rule && only && except && !(ruleValues(node, "include").length && ruleValues(node, "exclude").length)) {
     let mode = ruleValues(node, "exclude").length ? "Except" : "Only";
     const switches = [];
@@ -1946,18 +1833,18 @@ function rowsCard(node, plain = false) {
       const [from, to] = m === "Except" ? [only, except] : [except, only];
       const values = ruleValues(node, from.name);
       mode = m;
-      if (values.length) { // what was chosen stays chosen, on the other side
+      if (values.length) {
         to.row.set(values);
         from.row.set([]);
       }
       sync();
     };
-    for (const m of [only, except]) { // each list has its own switch, in the row of its search: one is shown at a time
+    for (const m of [only, except]) {
       const sw = ButtonGroup(["Only", "Except"], choose);
       switches.push(sw);
-      const adder = m.row.el.querySelector(".adder"); // typed values: the input and the plus
+      const adder = m.row.el.querySelector(".adder");
       if (adder) adder.append(sw.el);
-      else { // picked from a source: the input
+      else {
         const input = m.row.el.querySelector(".picker-input");
         const line = el("div", { className: "rule-line" });
         input.before(line);
@@ -1973,12 +1860,10 @@ function rowsCard(node, plain = false) {
   return card;
 }
 
-// A group opened on its own page (#/checkout.button): only the fields of that struct, and its subgroups.
 function renderPage(node, ancestors) {
-  const depth = ancestors.length; // the nesting of this group: its text is as big as it is in the whole view
+  const depth = ancestors.length;
   const meta = groupMeta.get(node.key) || {};
   const page = el("div", { className: "page" });
-  // the title of the page: the group's own heading (the breadcrumbs above only say where it is)
   const section = el("section", { className: "group level-" + Math.min(depth, 3) });
   const enabled = meta.feature ? powerSwitch(node, ancestors[depth - 1]) : null;
   const traffic = meta.feature ? featureTraffic(node) : null;
@@ -1995,7 +1880,6 @@ function renderPage(node, ancestors) {
   return page;
 }
 
-// ---- routing: "#/checkout.button" is the page of that group, "" is the whole thing ----
 let lastData = null;
 const routeKey = () => (location.hash.startsWith("#/") ? decodeURIComponent(location.hash.slice(2)) : "");
 function findNode(root, key) {
@@ -2004,14 +1888,12 @@ function findNode(root, key) {
   return n;
 }
 
-// The component of a field is chosen by the schema (`ui`); these are the defaults by type.
 const DEFAULT_UI = { bool: "switch", enum: "select", int: "counter", float: "counter", string: "input", duration: "input", list: "chips", set: "chips" };
 
-// A row edits locally: changes go to `pending` and are sent by Save.
 function makeRow(name, f) {
   const current = () => (pending.has(f.key) ? pending.get(f.key) : f.value);
-  const mark = () => root.classList.toggle("dirty", pending.has(f.key)); // an orange * after the name while unsaved
-  const itemSame = (a, b) => (f.item === "duration" || f.type === "duration" ? parseDur(a) === parseDur(b) : a === b); // "1m0s" is "60s"
+  const mark = () => root.classList.toggle("dirty", pending.has(f.key));
+  const itemSame = (a, b) => (f.item === "duration" || f.type === "duration" ? parseDur(a) === parseDur(b) : a === b);
   const same = (a, b) => (Array.isArray(a) && Array.isArray(b)
     ? a.length === b.length && (f.type === "set" ? a.every((x) => b.some((y) => itemSame(x, y))) : a.every((x, i) => itemSame(x, b[i])))
     : itemSame(a, b));
@@ -2023,7 +1905,7 @@ function makeRow(name, f) {
   };
 
   const label = el("div", { className: "label", textContent: name });
-  const history = lastData && lastData.schema.fields.some((x) => x.key === f.key) ? historyLink(f.key, name) : null; // not the parts of a group of a feature: its history is the feature's
+  const history = lastData && lastData.schema.fields.some((x) => x.key === f.key) ? historyLink(f.key, name) : null;
   if (history) label.append(history);
   const text = el("div", { className: "field-text" }, label);
   if (f.desc) text.append(el("p", { className: "description", textContent: f.desc }));
@@ -2033,7 +1915,6 @@ function makeRow(name, f) {
   const ctl = el("div", { className: "ctl" });
   const ui = f.ui || DEFAULT_UI[f.type];
 
-  // a number: its step, and how many decimals it is drawn with (from the schema, else from the step)
   const bounded = f.min != null && f.max != null;
   let step = f.type === "int" ? 1 : bounded ? niceStep(f.max - f.min) : 0.1;
   if (f.type === "float" && f.precision != null) step = Math.max(step, 10 ** -f.precision);
@@ -2071,9 +1952,8 @@ function makeRow(name, f) {
     setValue = c.set;
     ctl.append(c.el);
   } else if (ui === "slider") {
-    // the value is a field next to the track: drag the slider, or type the number, either one moves the other
     const input = NumberInput({ type: f.type, decimals, min: f.min, max: f.max, className: "slider-input", onChange: (v) => { stage(v); slider.set(v); } });
-    input.el.style.width = `calc(${Math.max(fmt(f.min).length, fmt(f.max).length)}ch + 28px)`; // fits the longest value: nothing moves
+    input.el.style.width = `calc(${Math.max(fmt(f.min).length, fmt(f.max).length)}ch + 28px)`;
     const slider = Slider({ min: f.min, max: f.max, step, onChange: (v) => { stage(v); input.set(v); } });
     ctl.append(
       el("div", { className: "w-slider slider-line" }, el("span", { className: "slider-end", textContent: fmt(f.min) }), slider.el, el("span", { className: "slider-end", textContent: fmt(f.max) })),
@@ -2084,9 +1964,9 @@ function makeRow(name, f) {
     const c = Counter({ type: f.type, decimals, min: f.min, max: f.max, step, onChange: stage });
     setValue = c.set;
     ctl.append(c.el);
-  } else if (f.type === "int" || f.type === "float") { // ui "input" on a number
+  } else if (f.type === "int" || f.type === "float") {
     const c = NumberInput({ type: f.type, decimals, min: f.min, max: f.max, className: bounded ? "num-field" : "w-field", onChange: stage });
-    if (bounded) c.el.style.width = `calc(${Math.max(fmt(f.min).length, fmt(f.max).length, 3)}ch + 28px)`; // fits the longest value
+    if (bounded) c.el.style.width = `calc(${Math.max(fmt(f.min).length, fmt(f.max).length, 3)}ch + 28px)`;
     setValue = c.set;
     ctl.append(c.el);
   } else if (f.type === "duration") {
@@ -2103,7 +1983,6 @@ function makeRow(name, f) {
   const root = el("div", { className: "field" + (block ? " field-block" : "") }, text, ctl);
   root.title = "default: " + (f.default ?? "nobody");
 
-  // The server's view changed (after Save or the periodic refresh): keep unsaved edits, update the rest.
   function apply(next) {
     const moved = next.rev !== f.rev || JSON.stringify(next.value) !== JSON.stringify(f.value);
     f = next;
@@ -2112,7 +1991,6 @@ function makeRow(name, f) {
     root.title = "default: " + (f.default ?? "nobody");
     mark();
   }
-  // Drop this row's unsaved edit.
   function discard() {
     pending.delete(f.key);
     setValue(f.value);
@@ -2120,7 +1998,7 @@ function makeRow(name, f) {
     mark();
   }
   setValue(current());
-  mark(); // a row built while its edit is still unsaved (another page, a rebuild) shows the star at once
+  mark();
   return { el: root, apply, discard, set(v) { setValue(v); stage(v); }, fail(msg) { message.textContent = msg || ""; message.hidden = !msg; } };
 }
 
@@ -2128,13 +2006,11 @@ async function saveAll() {
   if (saving || (pending.size === 0 && !groupsDirty())) return;
   let groupsSaved = false;
   let overtaken = false;
-  let changes = []; // what was changed elsewhere: taken before the edits that now equal it are gone
+  let changes = [];
   saving = true;
   updateBar();
-  // every write of one Save says so: a server that keeps a log of the changes puts them together
   const save = { headers: { "Tunables-Save": Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10) } };
   try {
-    // not over somebody else's change: the values are asked for once more
     try {
       await refresh();
     } catch (e) {
@@ -2147,7 +2023,7 @@ async function saveAll() {
     if (changedSince().length) { overtaken = true; return; }
     const over = new Map(seen);
     for (const [key, value] of [...pending]) {
-      if (groupSetsOf().some((gs) => underSet(gs, key))) continue; // the groups of a feature go as one value, below
+      if (groupSetsOf().some((gs) => underSet(gs, key))) continue;
       const row = rows.get(key);
       try {
         const next = await api("PUT", "values/" + encodeURIComponent(key), { value, rev: over.get(key) }, undefined, save);
@@ -2157,7 +2033,7 @@ async function saveAll() {
       } catch (e) {
         if (e instanceof AuthError) return;
         if (e.status === 409) { overtaken = true; break; }
-        if (row) { row.fail(e.message); revealGroups(key); } // stays pending, so Save can be retried after fixing it
+        if (row) { row.fail(e.message); revealGroups(key); }
       }
     }
     for (const gs of groupSetsOf()) {
@@ -2178,14 +2054,14 @@ async function saveAll() {
         if (message) { message.textContent = e.message; message.hidden = false; }
       }
     }
-    if (groupsSaved) signature = null; // the groups that were saved are drawn from what the server has
-    await load(); // fields that are not on this page are fresh when it is left
+    if (groupsSaved) signature = null;
+    await load();
   } finally {
     if (overtaken) changes = changedSince();
     saving = false;
     updateBar();
     if (changes.length) openChanged(changes);
-    else if (overtaken) { // refused by the app, and nothing to show for it: the values could not be read again
+    else if (overtaken) {
       $("banner").textContent = "Not saved: the settings were changed in the meantime";
       $("banner").hidden = false;
     }
@@ -2194,7 +2070,6 @@ async function saveAll() {
 
 function discardAll() {
   if (saving) return;
-  // groups that were added or taken away, or values that came from elsewhere: all is drawn anew
   const redraw = groupDrafts.size > 0 || groupDeleted.size > 0 || changedSince().length > 0;
   groupDrafts.clear();
   groupDeleted.clear();
@@ -2206,7 +2081,6 @@ function discardAll() {
   updateBar();
 }
 
-// Builds (or refreshes) the page from the schema; used for the data that came with the page and for every poll.
 function show(meta, raw) {
   lastData = { meta, schema: raw };
   const schema = expand(raw);
@@ -2214,12 +2088,12 @@ function show(meta, raw) {
   const root = tree(schema.fields);
   let key = routeKey();
   let node = key ? findNode(root, key) : root;
-  if (!node) { // an old link to a group that is gone: show everything
+  if (!node) {
     key = "";
     node = root;
     history.replaceState(null, "", location.pathname + location.search);
   }
-  if (key && inFeatureTree(key)) { // nothing inside a feature has a page: the feature holds it
+  if (key && inFeatureTree(key)) {
     const up = key.split(".");
     while (up.length && inFeatureTree(up.join("."))) up.pop();
     key = up.join(".");
@@ -2230,25 +2104,23 @@ function show(meta, raw) {
   const titles = parts.map((seg, i) => (groupMeta.get(parts.slice(0, i + 1).join(".")) || {}).name || seg);
 
   $("banner").hidden = true;
-  $("desc").textContent = key ? "" : (meta.description || "").trim(); // on a group's page the description sits under its heading
+  $("desc").textContent = key ? "" : (meta.description || "").trim();
   document.title = [...titles.slice(-1), meta.name, "tunables"].join(" | ");
 
-  // the header: the name on the main page; the name, then the breadcrumbs on the page of a group
   $("name").textContent = meta.name;
   $("heroName").textContent = meta.name;
-  $("hero").hidden = !!key; // the name and the description are the top of the main page only
+  $("hero").hidden = !!key;
   $("crumbs").hidden = !key;
   if (key) {
-    $("crumbs").replaceChildren(Breadcrumb([ // the name before them is the first crumb, a link to the main page
+    $("crumbs").replaceChildren(Breadcrumb([
       ...titles.slice(0, -1).map((label, i) => ({ label, href: "#/" + encodeURIComponent(parts.slice(0, i + 1).join(".")) })),
       { label: titles[titles.length - 1] },
     ], true));
   }
 
-  // the Rules of a feature that hold something (saved) are on the page: a change of those is a change of the page
   const held = schema.fields.filter((f) => Array.isArray(f.value) && f.value.length && (groupMeta.get(f.key.slice(0, f.key.lastIndexOf("."))) || {}).rule).map((f) => f.key);
   const sig = JSON.stringify([key, schema.groups, schema.fields.map((f) => [f.key, f.name, f.type, f.ui, f.enum, f.min, f.max, f.desc]), held]);
-  if (sig !== signature) { // first render, another page, or the schema changed under us: rebuild, keeping unsaved edits
+  if (sig !== signature) {
     signature = sig;
     const keys = new Set(schema.fields.map((f) => f.key));
     for (const k of [...pending.keys()]) if (!keys.has(k)) pending.delete(k);
@@ -2267,17 +2139,12 @@ function show(meta, raw) {
   updateNavbar();
 }
 
-// The navbar is see-through while the hero is in view; when the hero has gone under it the navbar gets its blur,
-// its line and the name (a group's page has no hero: it gets them as soon as the page is scrolled).
 function updateNavbar() {
   const bar = $("bar");
-  // a group's page has no title block: its navbar (the name, Save) is always drawn; on the main page it appears when the title has scrolled under it
   const stuck = $("hero").hidden || $("heroName").getBoundingClientRect().bottom <= bar.offsetHeight;
   bar.classList.toggle("stuck", stuck);
 }
 
-// What the page has of the settings is told by the tag the server gave it: the refresh asks for them with it, and the server
-// answers that nothing changed with a few bytes. The name and the description do not change, they are asked for once.
 let schemaTag = null;
 async function refresh() {
   const asked = writes;
@@ -2289,7 +2156,7 @@ async function refresh() {
   if (writes !== asked) return;
   schemaTag = tag || schemaTag;
   if (schema) {
-    document.body.classList.remove("loading"); // before it is drawn: the navbar measures where the title is
+    document.body.classList.remove("loading");
     show(meta, schema);
   }
 }
@@ -2298,9 +2165,9 @@ async function load() {
   try {
     await refresh();
   } catch (e) {
-    document.body.classList.remove("loading"); // the token is asked for, or the error told
+    document.body.classList.remove("loading");
     if (e instanceof AuthError) return;
-    if (!lastData) $("heroName").textContent = $("name").textContent = ""; // nobody has said what this is
+    if (!lastData) $("heroName").textContent = $("name").textContent = "";
     $("banner").textContent = "Could not load: " + e.message;
     $("banner").hidden = false;
   }
@@ -2311,7 +2178,6 @@ let scrollFrame = 0;
 addEventListener("scroll", () => { cancelAnimationFrame(scrollFrame); scrollFrame = requestAnimationFrame(updateNavbar); }, { passive: true });
 
 $("actions").append(
-  // words on a desktop, icons on a phone (CSS)
   Button({ variant: "outline", id: "discard", className: "action", title: "Drop all unsaved changes", ariaLabel: "Discard", onclick: discardAll }, icon("luRotateCcw"), el("span", { className: "btn-text", textContent: "Discard" })),
   Button({ id: "save", className: "action", title: "Save (Ctrl/Cmd+S)", ariaLabel: "Save", onclick: saveAll }, icon("luCheck"), el("span", { className: "btn-text", textContent: "Save" })),
 );
@@ -2320,13 +2186,11 @@ addEventListener("keydown", (e) => {
 });
 addEventListener("beforeunload", (e) => { if (pending.size) e.preventDefault(); });
 
-// The server puts the current values into the page (not when a token is set): render them right away, with no
-// request and no empty first paint, then keep the page live by polling.
-showHost(); // before anything is asked: the way out is there also when the app does not answer
+showHost();
 const boot = JSON.parse($("boot").textContent);
 if (boot) {
-  for (const [source, list] of Object.entries(boot.items || {})) for (const e of list) entries.set(entryKey(source, e.id), e); // the names of the chosen: no request for each
-  schemaTag = boot.tag; // the ETag of the schema as the server tags it
+  for (const [source, list] of Object.entries(boot.items || {})) for (const e of list) entries.set(entryKey(source, e.id), e);
+  schemaTag = boot.tag;
   show(boot.meta, boot.schema);
 } else {
   document.body.classList.add("loading");

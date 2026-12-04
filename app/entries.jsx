@@ -12,11 +12,8 @@ export const withQuery = (path, params) => {
 	return query ? `${path}?${query}` : path
 }
 
-// the filters a log takes from its address
 export const chosen = (query, names) => Object.fromEntries(names.map(f => [f, typeof query[f] === 'string' ? query[f] : '']))
 
-// A log: its filters, the lines, the older ones. of: what the entries are picked by; sourceHref: where the source of a
-// line leads (without it the line does not name one).
 export default function Entries({ path, filters, of, before, sourceHref }) {
 	const list = entries({ ...of, ...filters, before: Number(before) || 0, limit: PAGE })
 	const to = more => withQuery(path, { ...filters, ...more })
@@ -29,7 +26,6 @@ export default function Entries({ path, filters, of, before, sourceHref }) {
 				</div>
 			)}
 			{!list.length && <Rows><div className="p-4 sm:px-5"><Muted>Nothing yet</Muted></div></Rows>}
-			{/* a card for every Save: who and when, and a row for each thing it changed */}
 			<div className="grid grid-cols-1 gap-4">
 				{saves(list).map(lines => {
 					const [first] = lines

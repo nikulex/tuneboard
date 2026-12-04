@@ -8,10 +8,8 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1 NEXT_OUTPUT=standalone
 COPY --from=deps /app/node_modules node_modules
 COPY . .
-# sharp is only for next/image, which tuneboard has none of
 RUN node_modules/.bin/next build && rm -rf .next/standalone/node_modules/sharp .next/standalone/node_modules/@img
 
-# the server needs node alone: no npm, no yarn
 FROM alpine:3.22
 RUN apk add --no-cache libstdc++ && adduser -D -u 1000 node
 COPY --from=build /usr/local/bin/node /usr/local/bin/node

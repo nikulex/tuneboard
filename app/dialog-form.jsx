@@ -4,8 +4,6 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 
-// A button that opens a form in a dialog. The action answers {error} when it refuses: the dialog then stays, with
-// what was typed.
 export default function DialogForm({ trigger, variant = 'default', title, submit: label, action, children }) {
 	const [open, setOpen] = useState(false)
 	const [error, setError] = useState('')

@@ -4,7 +4,6 @@ import { ChevronDown } from 'lucide-react'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Muted } from './rows.jsx'
 
-// the row of the instances of a source: how many answer, and, unfolded, every address
 export default function Instances({ list, answer, problem }) {
 	return (
 		<Collapsible className="group">

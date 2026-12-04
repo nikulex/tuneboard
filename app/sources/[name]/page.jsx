@@ -22,7 +22,6 @@ export default async function Source({ params }) {
 		<Shell user={user} title={s.title || s.name}>
 			{s.description && <p className="px-4 whitespace-pre-line text-foreground/85 sm:px-0">{s.description}</p>}
 			<div className="flex gap-2 px-4 sm:px-0">
-				{/* not a Link: the settings page is a document of its own */}
 				<Button asChild size="sm"><a href={`/s/${s.name}/`}>Open</a></Button>
 				<Button asChild variant="outline" size="sm"><Link href={`/log/${s.name}`}>History</Link></Button>
 				{user.admin && !sourcesFromFile() && <div className="ml-auto"><DeleteButton what={s.name} action={deleteSource} field="name" value={s.name} /></div>}

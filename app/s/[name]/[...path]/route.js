@@ -1,4 +1,3 @@
-// The API of a source, as its settings page asks it. Nothing else of an instance is reached from here.
 import { currentUser } from '@/lib/auth.js'
 import { log, logOutcome, sourceByName } from '@/lib/db.js'
 import { failure, forward } from '@/lib/proxy.js'
@@ -27,7 +26,6 @@ export async function GET(request, { params }) {
 		{ headers: seen ? { 'If-None-Match': seen } : {} })
 }
 
-// the value a setting has now, as JSON text
 async function current(source, key) {
 	const res = await forward(source, '/schema')
 	if (!res.ok) throw new Error((await res.json()).error || `the source answers ${res.status}`)
@@ -40,14 +38,13 @@ const text = setting => {
 	return value === undefined ? '' : JSON.stringify(value)
 }
 
-// a change is written down before it is made: there is none without a line in the log
 async function change(request, { params }) {
 	const { refused, user, source, path } = await open(params)
 	if (refused) return refused
 	if (path.length !== 2 || path[0] !== 'values') return failure(404, 'Not found')
 	const key = path[1]
 	const reset = request.method === 'DELETE'
-	const save = request.headers.get('tunables-save') || '' // the same for every write of one Save of the page
+	const save = request.headers.get('tunables-save') || ''
 	const entry = { who: user.name, source: source.name, action: reset ? 'reset' : 'change', key, save: /^[A-Za-z0-9-]{1,64}$/.test(save) ? save : '' }
 	const refuse = (status, reason) => {
 		log({ ...entry, status, error: reason })

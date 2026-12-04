@@ -2,7 +2,6 @@ import { useId } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
-// a label over its input
 export default function Field({ label, ...props }) {
 	const id = useId()
 	return (

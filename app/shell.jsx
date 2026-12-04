@@ -3,11 +3,9 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import SignOut from './sign-out.jsx'
 
-// back: where the arrow beside a title leads
 export default function Shell({ user, title, back = '/', children }) {
 	return (
 		<>
-			{/* the navbar and the width of the settings page */}
 			<header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
 				<nav className="mx-auto flex min-h-14 max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:min-h-16 sm:px-6">
 					<div className="flex items-center gap-2">
