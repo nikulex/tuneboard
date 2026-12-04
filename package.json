@@ -6,7 +6,6 @@
     "dev": "next dev --hostname 127.0.0.1 --port 6767",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1 --port 6767",
-    "demo": "node scripts/demo.mjs",
     "test": "node --test lib/*.test.js"
   },
   "dependencies": {
