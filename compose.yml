@@ -1,7 +1,7 @@
 # docker compose up -d, with .env filled in as .env.example says; then http://127.0.0.1:6767/
 services:
   tuneboard:
-    image: ghcr.io/nikulex/tuneboard:0.2.0
+    image: ghcr.io/nikulex/tuneboard:0.3.0
     restart: unless-stopped
     ports:
       - "127.0.0.1:6767:6767"

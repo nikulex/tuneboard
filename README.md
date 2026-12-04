@@ -37,6 +37,10 @@ Keep it behind a VPN: whoever signs in can change the settings of every source.
   token is `TUNEBOARD_CONSUL_TOKEN`), one in **Kubernetes** `k8s://namespace/service:port/path` (by its EndpointSlices:
   in the cluster tuneboard needs the right to list them, outside it `TUNEBOARD_KUBE_API`, `_TOKEN`, `_CA`); `path` is
   where the settings API is mounted, the port is named when the Service has several. Which it is, tuneboard finds out; the name and the description are what the app says of itself.
+- **Sources from a file.** For a tuneboard that is set up by its deployment: `TUNEBOARD_SOURCES` is the path of a
+  JSON file such as `[{"name": "shop", "address": "https://shop.internal/settings"}]`. `address` is one or a list;
+  `kind` (`dns`, `http`) is needed only for those two. The file is the whole list: sources are then not added or deleted
+  on the pages, and a changed file is picked up without a restart.
 - **Token.** `TUNEBOARD_TOKEN` is the one token of all the sources: give every app the same. It is sent to every address that is added.
 - **Logs.** Who did what, in two kinds. **Log** (in the header, for the administrator) is that of tuneboard itself:
   sign-ins (also failed ones) and sign-outs, sources and users added, changed and deleted. Every source has its own

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { requireUser } from '@/lib/auth.js'
 import { sourceByName } from '@/lib/db.js'
 import { probe } from '@/lib/proxy.js'
+import { sourcesFromFile } from '@/lib/sources-file.js'
 import { deleteSource } from '../../actions.js'
 import DeleteButton from '../../delete-button.jsx'
 import Instances from '../../instances.jsx'
@@ -24,7 +25,7 @@ export default async function Source({ params }) {
 				{/* not a Link: the settings page is a document of its own */}
 				<Button asChild size="sm"><a href={`/s/${s.name}/`}>Open</a></Button>
 				<Button asChild variant="outline" size="sm"><Link href={`/log/${s.name}`}>History</Link></Button>
-				{user.admin && <div className="ml-auto"><DeleteButton what={s.name} action={deleteSource} field="name" value={s.name} /></div>}
+				{user.admin && !sourcesFromFile() && <div className="ml-auto"><DeleteButton what={s.name} action={deleteSource} field="name" value={s.name} /></div>}
 			</div>
 			<Rows>
 				<Row><div><p className="font-semibold">{KINDS[s.kind] || 'Address'}</p><Muted>{s.address}</Muted></div></Row>

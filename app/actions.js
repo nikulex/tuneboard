@@ -7,11 +7,13 @@ import * as db from '@/lib/db.js'
 import { detect } from '@/lib/discovery.js'
 import { sourceToken } from '@/lib/proxy.js'
 import { hashPassword } from '@/lib/secrets.js'
+import { sourcesFromFile } from '@/lib/sources-file.js'
 
 const NAME = /^[A-Za-z0-9_.@-]{1,64}$/
 const PASSWORD_MIN = 3
 
 const field = (form, name) => String(form.get(name) || '').trim()
+const fromFile = 'The sources are given by the file of TUNEBOARD_SOURCES'
 
 // what answers at the addresses, shown in the dialog before the source is added
 export async function findSource(typed) {
@@ -28,6 +30,7 @@ export async function findSource(typed) {
 // the forms of the dialogs: {error} when refused
 export async function addSource(form) {
 	const user = await requireAdmin()
+	if (sourcesFromFile()) return { error: fromFile }
 	let found
 	try {
 		found = await detect(field(form, 'address'), sourceToken())
@@ -50,6 +53,7 @@ export async function addSource(form) {
 
 export async function deleteSource(form) {
 	const user = await requireAdmin()
+	if (sourcesFromFile()) redirect('/')
 	const name = field(form, 'name')
 	if (db.deleteSource(name)) db.log({ who: user.name, source: name, action: 'delete source' })
 	revalidatePath('/')
