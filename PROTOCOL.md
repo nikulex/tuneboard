@@ -15,7 +15,7 @@ Answers are JSON with `Cache-Control: no-store`.
 |---|---|
 | `GET /meta` | `{"name", "description", "protocol": 1}` |
 | `GET /schema` | `{"groups": [], "fields": [], "groupSets": []}` with an `ETag`; 304 when `If-None-Match` is it |
-| `PUT /values/{key}` | body `{"value": ...}` as `application/json`, at most 64 KB; the field or group set as it is now |
+| `PUT /values/{key}` | body `{"value": ..., "rev": "..."}` (`rev` is optional) as `application/json`, at most 64 KB; the field or group set as it is now |
 | `DELETE /values/{key}` | back to the default; the field or group set as it is now |
 | `GET /sources/{name}/search?q=&limit=&offset=` | `{"items": [], "more"}`; read by a token instead: `&after=`, and `"next"` in the answer |
 | `GET /sources/{name}/items?id=1&id=2` | `{"items": []}` |
@@ -23,18 +23,25 @@ Answers are JSON with `Cache-Control: no-store`.
 A write answers 400 (a value that is not allowed), 404 (no such key), 415 (not JSON) or 500 (it cannot be saved;
 nothing is changed). `limit` is 20 unless given, at most 50; `items` takes at most 100 ids.
 
+## Changes made at the same time
+
+A field and a group set may have a `rev`: any text that is another one whenever the value is (a hash of it, say). A
+`PUT` that names a `rev` is made only while the setting still has it, else it answers 409 and nothing is changed. The
+comparison and the write are one step, with no write by anybody else in between. An app with no `rev` leaves the page to
+its own check: it reads the values again right before it saves.
+
 The writes of one **Save** of the page carry the same `Tunables-Save` header (letters, digits, `-`, at most 64).
 
 ## Schema
 
 **fields**: `key` (dots make the nesting), `name`, `desc`, `type`, `ui` (the component), `default`, `value`,
-`modified`; as they apply: `item` (the type in a list or a set), `enum`, `min`, `max`, `precision`, `minlen`, `maxlen`,
+`modified`, `rev` (optional); as they apply: `item` (the type in a list or a set), `enum`, `min`, `max`, `precision`, `minlen`, `maxlen`,
 `source` (picked from that data source), `custom` (an id outside it may be added), `optional` (the value may be null).
 
 **groups** (headings over fields): `key`, `name`, `desc`, `rule`, `collapsed`, `feature`, `section`.
 
 **groupSets** (the targeting groups of a feature; changed as a whole with `PUT /values/{key}`): `key`, `feature`, `max`,
-`fields`, `groups` (as above), `items`: `[{"id", "name", "percent", "random", "values": {key: value}}]`.
+`fields`, `groups` (as above), `rev` (optional, of `items`), `items`: `[{"id", "name", "percent", "random", "values": {key: value}}]`.
 
 **items** of a data source: `{"id", "name", "image"}`.
 
