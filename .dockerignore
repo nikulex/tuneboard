@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+.next*
+.demo
+.playwright-mcp
+data
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+*.pem
+.DS_Store

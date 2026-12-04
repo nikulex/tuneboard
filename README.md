@@ -5,7 +5,18 @@ A source is an app that serves the settings API described in [PROTOCOL.md](PROTO
 written. tuneboard keeps no settings: it finds an instance of the app, shows the settings page and passes the changes
 on. Several instances of an app have to keep their settings in step among themselves.
 
-## Run
+## Run with Docker
+
+```
+curl -O https://raw.githubusercontent.com/nikulex/tuneboard/main/compose.yml
+curl -o .env https://raw.githubusercontent.com/nikulex/tuneboard/main/.env.example
+# fill .env in
+docker compose up -d           # http://127.0.0.1:6767/
+```
+
+The users, the sources and the log are in the volume `data`.
+
+## Run from the source
 
 Node 22.13 or later (`node:sqlite`). Copy `.env.example` to `.env`, fill it in, then:
 
@@ -41,3 +52,12 @@ tuneboard are shadcn/ui, with the same colours). An app may also serve this file
 
 To release a change of the page: `bun run test`, commit, then a tag `vX.Y.Z` pushed to GitHub. Whoever embeds the page
 takes it by that tag, so a pushed tag is never moved.
+
+## License
+
+[Business Source License 1.1](LICENSE), as HashiCorp has it for Consul: the source is open to read and change, run it
+yourself and use it in your company for free. What is not allowed is to offer it to others for money, as a service or
+as a product that competes with tuneboard. Every version becomes [MPL 2.0](https://www.mozilla.org/MPL/2.0/) four years
+after it is published.
+
+Implementing the protocol of [PROTOCOL.md](PROTOCOL.md) in your own app or library is free.
