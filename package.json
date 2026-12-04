@@ -7,7 +7,6 @@
     "build": "next build",
     "start": "next start --hostname 127.0.0.1 --port 6767",
     "demo": "node scripts/demo.mjs",
-    "sync-ui": "cp ../gotunables/ui/index.html ui/index.html",
     "test": "node --test lib/*.test.js"
   },
   "dependencies": {

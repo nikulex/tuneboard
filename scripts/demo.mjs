@@ -15,7 +15,6 @@ Object.assign(process.env, {
 	TUNEBOARD_DB: '.demo/tuneboard.db',
 	NEXTAUTH_URL: 'http://127.0.0.1:6767',
 	NEXT_DIST_DIR: '.next-demo',
-	TUNEBOARD_UI: '../gotunables/ui/index.html', // the page as it is being worked on
 })
 
 rmSync('.demo', { recursive: true, force: true }) // from nothing every time

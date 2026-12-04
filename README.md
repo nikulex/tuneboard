@@ -47,7 +47,8 @@ Keep it behind a VPN: whoever signs in can change the settings of every source.
 
 ## The settings page
 
-The page of a source is the very page the apps serve on their own: one HTML file of gotunables (the other pages of
-tuneboard are shadcn/ui, with the same colours). tuneboard only adds the way back and the history. Change the page in
-gotunables; `ui/index.html` here is its copy, `bun run sync-ui` takes it, and
-`bun run test` fails when the two differ. `bun run demo` serves the one in `../gotunables` directly.
+The page of a source is `ui/index.html`, one HTML file without a build (the other pages of tuneboard are shadcn/ui,
+with the same colours). `ui/` is also the Go module `github.com/nikulex/tuneboard/ui`: gotunables embeds the page from
+it in the apps that serve it on their own, with the same settings and without the way back and the history that
+tuneboard adds. It is released with tags `ui/vX.Y.Z`; to see changes in gotunables before that, add `../tuneboard/ui`
+to its `go.work`.
